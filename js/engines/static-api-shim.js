@@ -93,7 +93,56 @@
           return jsonResp({ error: 'Reporte inválido' }, 400);
         }
       }
-      return jsonResp({ count: stored.length, reports: stored });
+      let seeds = [];
+      try {
+        seeds = await (await origFetch('./data/citizen_reports_seed.json')).json();
+      } catch {
+        seeds = [];
+      }
+      const seen = new Set(stored.map((r) => r.id));
+      const merged = [...stored, ...seeds.filter((r) => !seen.has(r.id))];
+      return jsonResp({ count: merged.length, reports: merged });
+    }
+
+    if (p === '/api/comments') {
+      const stored = JSON.parse(localStorage.getItem('agua_comments') || '[]');
+      if (init?.method === 'POST') {
+        try {
+          const body = JSON.parse(init.body || '{}');
+          const author = String(body.author || '').replace(/[<>]/g, '').trim().slice(0, 40);
+          const text = String(body.body || '').replace(/[<>]/g, '').trim().slice(0, 400);
+          if (author.length < 2 || text.length < 3) {
+            return jsonResp({ error: 'Ingresa tu nombre y comentario' }, 400);
+          }
+          const entry = {
+            id: `cmt_${Date.now()}`,
+            target_type: String(body.target_type || 'report'),
+            target_id: String(body.target_id || ''),
+            author,
+            body: text,
+            timestamp_utc: new Date().toISOString(),
+            local_only: true,
+          };
+          stored.unshift(entry);
+          localStorage.setItem('agua_comments', JSON.stringify(stored.slice(0, 300)));
+          return jsonResp({ ok: true, comment: entry }, 201);
+        } catch {
+          return jsonResp({ error: 'Comentario inválido' }, 400);
+        }
+      }
+      let seeds = [];
+      try {
+        seeds = await (await origFetch('./data/comments_seed.json')).json();
+      } catch {
+        seeds = [];
+      }
+      const seen = new Set(stored.map((c) => c.id));
+      let merged = [...stored, ...seeds.filter((c) => !seen.has(c.id))];
+      const tType = u.searchParams.get('target_type') || '';
+      const tId = u.searchParams.get('target_id') || '';
+      if (tType) merged = merged.filter((c) => c.target_type === tType);
+      if (tId) merged = merged.filter((c) => c.target_id === tId);
+      return jsonResp({ count: merged.length, comments: merged });
     }
 
     if (p === '/api/config') {

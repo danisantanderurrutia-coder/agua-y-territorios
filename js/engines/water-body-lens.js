@@ -59,13 +59,13 @@
 
     if (!obs || !obs.valid) {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#ebf4fc';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.strokeStyle = '#93c5fd';
       ctx.setLineDash([4, 4]);
       ctx.strokeRect(8, 8, w - 16, h - 16);
       ctx.setLineDash([]);
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#3b5570';
       ctx.font = '11px -apple-system, sans-serif';
       ctx.textAlign = 'center';
       const isSnow = String(obs?.reason || '').includes('Nieve');
@@ -94,8 +94,8 @@
       ctx.clearRect(0, 0, w, h);
       phase += 0.04;
 
-      // Cielo / borde superior sutil
-      ctx.fillStyle = '#0c1520';
+      // Cielo diurno claro
+      ctx.fillStyle = '#e0f2fe';
       ctx.fillRect(0, 0, w, 26);
 
       // Cuerpo de agua con onda superficial suave
@@ -157,7 +157,7 @@
       .map((o, i) => (o.valid ? { i, v: o.ndti, d: o.date } : null))
       .filter(Boolean);
     if (validPts.length < 2) {
-      return '<div style="font-size:11px;color:#94a3b8;">Serie insuficiente para gráfico mensual</div>';
+      return '<div style="font-size:11px;color:#3b5570;">Serie insuficiente para gráfico mensual</div>';
     }
     const w = 340;
     const h = 44;
@@ -173,13 +173,13 @@
     const dots = validPts
       .map((p) => {
         const isCurr = p.i === currentIdx;
-        return `<circle cx="${xOf(p.i).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="${isCurr ? 4.5 : 2.6}" fill="${isCurr ? '#f59e0b' : '#38bdf8'}" stroke="#0f1720" stroke-width="1" />`;
+        return `<circle cx="${xOf(p.i).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="${isCurr ? 4.5 : 2.6}" fill="${isCurr ? '#d97706' : '#0284c7'}" stroke="#ffffff" stroke-width="1.2" />`;
       })
       .join('');
 
     return `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;background:rgba(2,6,23,0.45);border-radius:6px;border:1px solid rgba(148,163,184,0.18);">
-        <polyline fill="none" stroke="#38bdf8" stroke-width="1.8" points="${poly}" />
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;background:#f4f8fc;border-radius:6px;border:1px solid #d3e3f2;">
+        <polyline fill="none" stroke="#0284c7" stroke-width="1.8" points="${poly}" />
         ${dots}
       </svg>`;
   }
@@ -199,17 +199,17 @@
     const yOf = (v) => h - 15 - (v / maxV) * (h - 24);
     const poly = pts.map((p) => `${xOf(p.idx).toFixed(1)},${yOf(p.v).toFixed(1)}`).join(' ');
     const xLabels = labels
-      .map((lbl, idx) => `<text x="${xOf(idx).toFixed(1)}" y="${h - 3}" text-anchor="middle" fill="#94a3b8" font-size="9">${lbl}</text>`)
+      .map((lbl, idx) => `<text x="${xOf(idx).toFixed(1)}" y="${h - 3}" text-anchor="middle" fill="#3b5570" font-size="9">${lbl}</text>`)
       .join('');
     const dots = pts
-      .map((p) => `<circle cx="${xOf(p.idx).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="2.6" fill="#2dd4bf" />`)
+      .map((p) => `<circle cx="${xOf(p.idx).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="2.8" fill="#075985" />`)
       .join('');
 
     return `
       <div style="margin-top:4px;">
-        <div style="font-size:11px;color:#94a3b8;margin-bottom:3px;">Firma espectral real (reflectancia 7 bandas Sentinel-2)</div>
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;background:rgba(2,6,23,0.45);border-radius:6px;border:1px solid rgba(148,163,184,0.18);">
-          <polyline fill="none" stroke="#2dd4bf" stroke-width="1.8" points="${poly}" />
+        <div style="font-size:11px;color:#3b5570;font-weight:600;margin-bottom:3px;">Firma espectral real (reflectancia 7 bandas Sentinel-2)</div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;display:block;background:#f4f8fc;border-radius:6px;border:1px solid #d3e3f2;">
+          <polyline fill="none" stroke="#0284c7" stroke-width="1.8" points="${poly}" />
           ${dots}
           ${xLabels}
         </svg>
@@ -221,10 +221,10 @@
     return `
       <div style="display:flex;flex-direction:column;gap:2px;">
         <div style="display:flex;justify-content:space-between;font-size:11.5px;">
-          <span style="color:#94a3b8;">${esc(label)}</span>
-          <strong class="tabular-nums">${esc(valueText)}</strong>
+          <span style="color:#3b5570;">${esc(label)}</span>
+          <strong class="tabular-nums" style="color:#0f2942;">${esc(valueText)}</strong>
         </div>
-        <div style="height:5px;background:rgba(148,163,184,0.15);border-radius:3px;overflow:hidden;">
+        <div style="height:5px;background:#e2edf8;border-radius:3px;overflow:hidden;">
           <div style="height:100%;width:${clamped}%;background:${color};"></div>
         </div>
       </div>`;
@@ -255,15 +255,17 @@
       .map((al) => {
         const bg =
           al.level === 'high'
-            ? 'rgba(239,68,68,0.16)'
+            ? '#fef2f2'
             : al.level === 'warn'
-              ? 'rgba(245,158,11,0.14)'
+              ? '#fffbeb'
               : al.level === 'ok'
-                ? 'rgba(34,197,94,0.12)'
-                : 'rgba(148,163,184,0.12)';
+                ? '#f0fdf4'
+                : '#f4f8fc';
         const border =
-          al.level === 'high' ? '#ef4444' : al.level === 'warn' ? '#f59e0b' : al.level === 'ok' ? '#22c55e' : '#64748b';
-        return `<div style="font-size:11.5px;padding:6px 8px;border-radius:6px;background:${bg};border:1px solid ${border};">${esc(al.label)}</div>`;
+          al.level === 'high' ? '#ef4444' : al.level === 'warn' ? '#f59e0b' : al.level === 'ok' ? '#22c55e' : '#94a3b8';
+        const color =
+          al.level === 'high' ? '#991b1b' : al.level === 'warn' ? '#92400e' : al.level === 'ok' ? '#166534' : '#244361';
+        return `<div style="font-size:11.5px;padding:6px 8px;border-radius:6px;background:${bg};border:1px solid ${border};color:${color};font-weight:500;">${esc(al.label)}</div>`;
       })
       .join('');
 
@@ -305,7 +307,7 @@
         <div class="lens-card">
           <div class="lens-card-top">
             <span>Cuerpo de Agua (Proxy)</span>
-            <span class="tabular-nums" style="color:#94a3b8;">${obs.valid ? `FUI ${obs.fui}` : 'Nube'}</span>
+            <span class="tabular-nums" style="color:#3b5570;">${obs.valid ? `FUI ${obs.fui}` : 'Nube'}</span>
           </div>
           <canvas id="water-body-canvas" width="170" height="156" class="lens-canvas"></canvas>
         </div>
@@ -314,18 +316,18 @@
       <div class="lens-timeline">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;gap:6px;">
           <button id="btn-lens-play" class="btn-secondary" style="padding:4px 9px;font-size:11.5px;">${playTimer ? '⏸ Pausar' : '▶ Evolución'}</button>
-          <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:#94a3b8;cursor:pointer;">
+          <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:#3b5570;cursor:pointer;">
             <input type="checkbox" id="chk-only-clear" ${onlyClear ? 'checked' : ''} />
             <span>Solo despejadas (${clearCount}/${allObs.length})</span>
           </label>
-          <span class="tabular-nums" style="color:#cbd5e1;">${esc(obs.date)}</span>
+          <span class="tabular-nums" style="color:#0f2942;font-weight:600;">${esc(obs.date)}</span>
         </div>
         <input id="lens-slider" type="range" min="0" max="${Math.max(0, obsList.length - 1)}" value="${activeIndex}" />
         ${buildSparklineSvg(obsList, activeIndex)}
       </div>
 
       <div style="display:flex;flex-direction:column;gap:6px;">
-        <div style="font-size:11.5px;font-weight:600;color:#cbd5e1;">Composición óptica y alertas (${esc(obs.date)})</div>
+        <div style="font-size:11.5px;font-weight:700;color:#0f2942;">Composición óptica y alertas (${esc(obs.date)})</div>
         ${alertsHtml}
         ${compHtml}
       </div>

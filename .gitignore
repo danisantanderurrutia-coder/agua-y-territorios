@@ -1,5 +1,6 @@
 # Datos generados / de usuarios (no versionar)
 data/citizen_reports.json
+data/comments.json
 data/raw_dga/
 data/raw_sma/
 data/acolite_out/

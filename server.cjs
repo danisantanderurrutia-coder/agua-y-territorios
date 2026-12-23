@@ -17,7 +17,10 @@ const PORT = Number(process.env.PORT || 7782);
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
+const REPORTS_SEED_FILE = path.join(DATA_DIR, 'citizen_reports_seed.json');
 const REPORTS_FILE = path.join(DATA_DIR, 'citizen_reports.json');
+const COMMENTS_SEED_FILE = path.join(DATA_DIR, 'comments_seed.json');
+const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
 const TELEMETRY_FILE = path.join(DATA_DIR, 'iot_telemetry.json');
 const TELEMETRY_TOKEN = process.env.AGUA_TELEMETRY_TOKEN || '';
 
@@ -307,8 +310,63 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (pathname === '/api/reports' && req.method === 'GET') {
-    const reports = readJsonSafe(REPORTS_FILE, []);
-    return sendJson(res, 200, { count: reports.length, reports });
+    const userReports = readJsonSafe(REPORTS_FILE, []);
+    const seedReports = readJsonSafe(REPORTS_SEED_FILE, []);
+    const seen = new Set(userReports.map((r) => r.id));
+    const merged = [...userReports, ...seedReports.filter((r) => !seen.has(r.id))];
+    return sendJson(res, 200, { count: merged.length, reports: merged });
+  }
+
+  if (pathname === '/api/comments' && req.method === 'GET') {
+    const tType = parsedUrl.searchParams.get('target_type') || '';
+    const tId = parsedUrl.searchParams.get('target_id') || '';
+    const userComments = readJsonSafe(COMMENTS_FILE, []);
+    const seedComments = readJsonSafe(COMMENTS_SEED_FILE, []);
+    const seen = new Set(userComments.map((c) => c.id));
+    let merged = [...userComments, ...seedComments.filter((c) => !seen.has(c.id))];
+    if (tType) merged = merged.filter((c) => c.target_type === tType);
+    if (tId) merged = merged.filter((c) => c.target_id === tId);
+    merged.sort((a, b) => String(b.timestamp_utc || '').localeCompare(String(a.timestamp_utc || '')));
+    return sendJson(res, 200, { count: merged.length, comments: merged });
+  }
+
+  if (pathname === '/api/comments' && req.method === 'POST') {
+    try {
+      const origin = req.headers.origin;
+      if (origin && origin !== `http://${req.headers.host}`) {
+        return sendJson(res, 403, { error: 'Origen no permitido' });
+      }
+      const ip = req.socket.remoteAddress || 'unknown';
+      if (isRateLimited(ip)) {
+        return sendJson(res, 429, { error: 'Demasiados comentarios; intenta más tarde' });
+      }
+      const raw = await readBody(req, 32 * 1024);
+      const data = JSON.parse(raw || '{}');
+      const targetType = String(data.target_type || '');
+      const targetId = String(data.target_id || '').trim();
+      if (!['report', 'news'].includes(targetType) || !/^[\w-]{1,64}$/.test(targetId)) {
+        return sendJson(res, 400, { error: 'Destino de comentario inválido' });
+      }
+      const author = stripMarkup(data.author).slice(0, 40);
+      const body = stripMarkup(data.body).slice(0, 400);
+      if (author.length < 2 || body.length < 3) {
+        return sendJson(res, 400, { error: 'Ingresa tu nombre (mín. 2) y un comentario (mín. 3 caracteres)' });
+      }
+      const comments = readJsonSafe(COMMENTS_FILE, []);
+      const entry = {
+        id: `cmt_${Date.now()}_${crypto.randomBytes(2).toString('hex')}`,
+        target_type: targetType,
+        target_id: targetId,
+        author,
+        body,
+        timestamp_utc: new Date().toISOString(),
+      };
+      comments.unshift(entry);
+      writeJsonAtomic(COMMENTS_FILE, comments.slice(0, 3000));
+      return sendJson(res, 201, { ok: true, comment: entry });
+    } catch {
+      return sendJson(res, 400, { error: 'Solicitud de comentario inválida' });
+    }
   }
 
   if (pathname === '/api/reports' && req.method === 'POST') {
@@ -414,8 +472,7 @@ async function handleApi(req, res, parsedUrl) {
 
 // Solo se sirven estos archivos públicos; datos JSON/GeoJSON van por /api/*
 const STATIC_ALLOW = [
-  /^\/index\.html$/,
-  /^\/app\.html$/,
+  /^\/(index|app|ciencia|prensa)\.html$/,
   /^\/ui\/[\w.-]+\.(css|svg|png)$/,
   /^\/js\/(engines|ui)\/[\w.-]+\.js$/,
   /^\/data\/chips\/(ts\/)?[\w.-]+\.png$/,
@@ -430,12 +487,14 @@ function serveStatic(req, res, parsedUrl) {
     res.writeHead(400);
     return res.end('Bad request');
   }
-  if (reqPath === '/') {
-    reqPath = parsedUrl.searchParams.has('view') ? '/app.html' : '/index.html';
+  if (reqPath === '/' || reqPath === '/landing') {
+    reqPath = '/index.html';
   } else if (reqPath === '/app') {
     reqPath = '/app.html';
-  } else if (reqPath === '/landing' || reqPath === '/docs') {
-    reqPath = '/index.html';
+  } else if (reqPath === '/ciencia' || reqPath === '/docs') {
+    reqPath = '/ciencia.html';
+  } else if (reqPath === '/prensa') {
+    reqPath = '/prensa.html';
   }
   if (reqPath.includes('..') || reqPath.includes('\0') || !STATIC_ALLOW.some((re) => re.test(reqPath))) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

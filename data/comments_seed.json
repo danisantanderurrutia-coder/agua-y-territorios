@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cmt_seed_01",
+    "target_type": "report",
+    "target_id": "rep_seed_arrayan",
+    "author": "Vecino Lo Barnechea (ejemplo)",
+    "body": "Confirmo observación similar desde el sector La Ermita cerca de las 15:00; el agua se veía más turbia que la semana anterior.",
+    "timestamp_utc": "2026-12-20T16:05:00Z",
+    "is_demo_seed": true
+  },
+  {
+    "id": "cmt_seed_02",
+    "target_type": "report",
+    "target_id": "rep_seed_corral",
+    "author": "Equipo Hidrología (ejemplo)",
+    "body": "Buen punto para contrastar con la estación DGA Los Almendros (05722002-3) y descartar arrastre por deshielo.",
+    "timestamp_utc": "2026-12-19T19:20:00Z",
+    "is_demo_seed": true
+  },
+  {
+    "id": "cmt_seed_03",
+    "target_type": "news",
+    "target_id": "news_0",
+    "author": "Lector ciudadano (ejemplo)",
+    "body": "Sería clave publicar las series completas de laboratorio de la DGA y SMA de diciembre junto a las imágenes satelitales.",
+    "timestamp_utc": "2026-12-21T20:10:00Z",
+    "is_demo_seed": true
+  }
+]

@@ -62,102 +62,35 @@
     return '#1b4965';
   }
 
-  function closeFullPage() {
-    const reader = document.getElementById('fullpage-reader');
-    if (reader) reader.classList.add('hidden');
-  }
-
   function printDocument(badge, title, bodyHtml) {
-    const win = window.open('', '_blank', 'width=840,height=920');
+    const win = window.open('', '_blank', 'width=800,height=900');
     if (!win) return;
-    win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(title)}</title>
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Ficha Pública — ${esc(title)}</title>
       <style>
-        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;padding:28px;max-width:780px;margin:0 auto;line-height:1.5;}
-        h1{font-size:21px;margin:6px 0 12px;} .badge{font-size:12px;background:#e0f2fe;color:#0369a1;padding:3px 8px;border-radius:4px;display:inline-block;}
-        .metric-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:13px;}
-        .epistemology-box{background:#fef3c7;border:1px solid #f59e0b;padding:10px;border-radius:6px;font-size:12px;margin:12px 0;}
-        .paper-meta-box{background:#f0f9ff;border:1px solid #38bdf8;padding:10px;border-radius:6px;font-size:12px;margin:10px 0;}
-        .paper-h3{font-size:15px;color:#0c4a6e;margin:16px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;}
-        .paper-h4{font-size:13px;color:#334155;margin:10px 0 4px;}
-        .paper-p{font-size:12.5px;color:#1e293b;margin:6px 0;}
-        .profile-grid,.glossary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}
-        .profile-card,.glossary-item{border:1px solid #cbd5e1;border-radius:6px;padding:8px;font-size:11.5px;background:#f8fafc;}
-        .paper-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0;}
-        .paper-table th,.paper-table td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;}
-        .paper-table th{background:#f1f5f9;}
-        .paper-formula{background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12px;}
-        .paper-figure{margin:12px 0;border:1px solid #cbd5e1;border-radius:6px;padding:8px;page-break-inside:avoid;}
-        .paper-figure img{width:100%;max-width:100%;border-radius:4px;}
-        .paper-figure figcaption{font-size:11px;color:#475569;margin-top:6px;}
-        .paper-refs{font-size:11px;padding-left:18px;}
-        .news-grid{display:grid;grid-template-columns:1fr;gap:8px;}
-        .news-card{border:1px solid #cbd5e1;border-radius:6px;padding:8px;text-decoration:none;color:#0f172a;display:block;}
-        button,.news-filter-bar{display:none;}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f2942;padding:28px;max-width:740px;margin:0 auto;line-height:1.5;}
+        h1{font-size:20px;margin:6px 0 12px;} .badge{font-size:12px;background:#e0f2fe;color:#075985;padding:3px 8px;border-radius:4px;display:inline-block;}
+        .metric-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d3e3f2;font-size:13px;}
+        .epistemology-box{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;padding:10px;border-radius:6px;font-size:12px;margin:12px 0;}
+        .cmt-item{border:1px solid #d3e3f2;border-radius:6px;padding:8px;margin:6px 0;font-size:12px;}
+        img{max-width:220px;} button,.cmt-form{display:none;}
       </style></head><body>
       <div class="badge">${esc(badge)}</div>
       <h1>${esc(title)}</h1>
-      <p style="font-size:12px;color:#475569;">Generado por Agua y Territorios · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
+      <p style="font-size:12px;color:#3b5570;">Generado por Agua y Territorios · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
       ${bodyHtml}
       </body></html>`);
     win.document.close();
     win.focus();
-    setTimeout(() => win.print(), 280);
-  }
-
-  function openFullPage(badge, title, bodyHtml, rawPayload) {
-    selectedFeature = rawPayload;
-    window.WaterBodyLens?.close?.();
-    const reader = document.getElementById('fullpage-reader');
-    if (!reader) return openSidebar(badge, title, bodyHtml, rawPayload);
-
-    reader.innerHTML = `
-      <div class="reader-container">
-        <div class="reader-topbar">
-          <div>
-            <span class="badge">${esc(badge)}</span>
-            <h2>${esc(title)}</h2>
-          </div>
-          <div class="reader-actions">
-            <button id="btn-reader-print" class="btn-secondary">Imprimir / PDF</button>
-            <button id="btn-reader-json" class="btn-secondary">Descargar JSON</button>
-            <button id="btn-reader-back" class="btn-primary">← Volver al Mapa</button>
-          </div>
-        </div>
-        <div id="reader-body">${bodyHtml}</div>
-      </div>`;
-    reader.scrollTop = 0;
-    reader.classList.remove('hidden');
-
-    document.getElementById('btn-reader-back')?.addEventListener('click', () => {
-      closeFullPage();
-      setActiveTab('tab-mapa');
-    });
-    document.getElementById('btn-reader-print')?.addEventListener('click', () => {
-      printDocument(badge, title, document.getElementById('reader-body').innerHTML);
-    });
-    document.getElementById('btn-reader-json')?.addEventListener('click', () => {
-      if (!selectedFeature) return;
-      const blob = new Blob([JSON.stringify(selectedFeature, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `agua-y-territorios-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+    setTimeout(() => win.print(), 250);
   }
 
   function openSidebar(badge, title, rowsHtml, rawPayload) {
-    closeFullPage();
     selectedFeature = rawPayload;
     document.getElementById('detail-badge').textContent = badge;
     document.getElementById('detail-title').textContent = title;
     document.getElementById('detail-body').innerHTML = rowsHtml;
     document.getElementById('slot-right-sidebar').classList.remove('hidden');
     document.getElementById('inspector-empty')?.classList.add('hidden');
-    document.getElementById('unified-left-panel')?.classList.remove('hidden');
-    document.getElementById('btn-expand-panel')?.classList.add('hidden');
   }
 
   async function loadRmRivers() {
@@ -281,23 +214,23 @@
         const chipsHtml = p.chips
           ? `
           <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px;">
-            <div style="font-size:11.5px;color:#94a3b8;font-weight:600;">Comparador Real Sentinel-2 (1.2 × 1.2 km)</div>
+            <div style="font-size:11.5px;color:#3b5570;font-weight:600;">Comparador Real Sentinel-2 (1.2 × 1.2 km)</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
               <figure style="margin:0;text-align:center;">
-                <img src="${safeChipPath(p.chips.rgb_pre)}" alt="RGB ${esc(p.chips.pre_date)}" style="width:100%;border-radius:6px;border:1px solid rgba(148,163,184,0.3);image-rendering:pixelated;" />
-                <figcaption style="font-size:10.5px;color:#94a3b8;">Antes RGB (${esc(p.chips.pre_date)})</figcaption>
+                <img src="${safeChipPath(p.chips.rgb_pre)}" alt="RGB ${esc(p.chips.pre_date)}" style="width:100%;border-radius:6px;border:1px solid #d3e3f2;image-rendering:pixelated;" />
+                <figcaption style="font-size:10.5px;color:#3b5570;">Antes RGB (${esc(p.chips.pre_date)})</figcaption>
               </figure>
               <figure style="margin:0;text-align:center;">
-                <img src="${safeChipPath(p.chips.rgb_post)}" alt="RGB ${esc(p.chips.post_date)}" style="width:100%;border-radius:6px;border:1px solid rgba(148,163,184,0.3);image-rendering:pixelated;" />
-                <figcaption style="font-size:10.5px;color:#94a3b8;">Después RGB (${esc(p.chips.post_date)})</figcaption>
+                <img src="${safeChipPath(p.chips.rgb_post)}" alt="RGB ${esc(p.chips.post_date)}" style="width:100%;border-radius:6px;border:1px solid #d3e3f2;image-rendering:pixelated;" />
+                <figcaption style="font-size:10.5px;color:#3b5570;">Después RGB (${esc(p.chips.post_date)})</figcaption>
               </figure>
               <figure style="margin:0;text-align:center;">
-                <img src="${safeChipPath(p.chips.ndti_pre)}" alt="NDTI ${esc(p.chips.pre_date)}" style="width:100%;border-radius:6px;border:1px solid rgba(148,163,184,0.3);image-rendering:pixelated;" />
-                <figcaption style="font-size:10.5px;color:#94a3b8;">Antes NDTI (${esc(p.chips.pre_date)})</figcaption>
+                <img src="${safeChipPath(p.chips.ndti_pre)}" alt="NDTI ${esc(p.chips.pre_date)}" style="width:100%;border-radius:6px;border:1px solid #d3e3f2;image-rendering:pixelated;" />
+                <figcaption style="font-size:10.5px;color:#3b5570;">Antes NDTI (${esc(p.chips.pre_date)})</figcaption>
               </figure>
               <figure style="margin:0;text-align:center;">
-                <img src="${safeChipPath(p.chips.ndti_post)}" alt="NDTI ${esc(p.chips.post_date)}" style="width:100%;border-radius:6px;border:1px solid rgba(148,163,184,0.3);image-rendering:pixelated;" />
-                <figcaption style="font-size:10.5px;color:#94a3b8;">Después NDTI (${esc(p.chips.post_date)})</figcaption>
+                <img src="${safeChipPath(p.chips.ndti_post)}" alt="NDTI ${esc(p.chips.post_date)}" style="width:100%;border-radius:6px;border:1px solid #d3e3f2;image-rendering:pixelated;" />
+                <figcaption style="font-size:10.5px;color:#3b5570;">Después NDTI (${esc(p.chips.post_date)})</figcaption>
               </figure>
             </div>
           </div>`
@@ -431,23 +364,35 @@
 
     (data.reports || []).forEach((rep) => {
       const marker = L.circleMarker([rep.lat, rep.lon], {
-        radius: 7,
+        radius: 8,
         color: '#ffffff',
-        weight: 2,
-        fillColor: '#38bdf8',
-        fillOpacity: 0.95,
+        weight: 2.5,
+        fillColor: '#0284c7',
+        fillOpacity: 0.96,
       });
 
+      const titleLabel = rep.location_label || `Reporte #${rep.id}`;
+      marker.bindTooltip(`📸 ${esc(titleLabel)}`, { direction: 'top' });
+
       marker.on('click', () => {
+        const isDemo = rep.is_demo || rep.is_demo_seed || String(rep.evidence_label || '').includes('Ejemplo');
+        const demoBox = isDemo
+          ? `<div class="epistemology-box"><strong>Registro de demostración:</strong> Ejemplo ilustrativo para probar el flujo ciudadano y comentarios comunitarios; no corresponde a una medición instrumental certificada.</div>`
+          : `<div class="epistemology-box"><strong>Observación ciudadana:</strong> Aporte visual en terreno; complementa pero no reemplaza análisis químico de laboratorio.</div>`;
+
         const html = `
           <div class="metric-row"><span class="metric-label">Fecha UTC</span><span class="tabular-nums">${esc(String(rep.timestamp_utc).slice(0, 16).replace('T', ' '))}</span></div>
+          ${rep.author ? `<div class="metric-row"><span class="metric-label">Reportado por</span><span>${esc(rep.author)}</span></div>` : ''}
           <div class="metric-row"><span class="metric-label">Color visual</span><span>${esc(rep.visual_color)}</span></div>
           <div class="metric-row"><span class="metric-label">Olor / Espuma</span><span>${rep.odor_or_foam ? 'Sí reportado' : 'No reportado'}</span></div>
           ${rep.ph_opt != null ? `<div class="metric-row"><span class="metric-label">pH (terreno)</span><span class="tabular-nums">${Number(rep.ph_opt)}</span></div>` : ''}
           ${rep.ec_us_cm_opt != null ? `<div class="metric-row"><span class="metric-label">Conductividad</span><span class="tabular-nums">${Number(rep.ec_us_cm_opt)} µS/cm</span></div>` : ''}
-          <p>${esc(rep.notes) || 'Sin notas adicionales.'}</p>
+          <p style="margin:2px 0;">${esc(rep.notes) || 'Sin notas adicionales.'}</p>
+          ${demoBox}
+          <div id="report-comments-slot"></div>
         `;
-        openSidebar(`📸 ${rep.evidence_label}`, `Reporte #${rep.id}`, html, rep);
+        openSidebar(`📸 ${rep.evidence_label}`, titleLabel, html, rep);
+        window.AguaComments?.mount(document.getElementById('report-comments-slot'), 'report', rep.id);
       });
 
       marker.addTo(layers.reports);
@@ -493,7 +438,7 @@
     const epEl = document.getElementById('timeline-epistemology');
     if (cloud >= 45) {
       epEl.textContent = '☁️ Alta nubosidad satelital — se necesitan reportes en terreno (+ Reportar)';
-      epEl.style.color = '#fde68a';
+      epEl.style.color = '#92400e';
       epEl.style.cursor = 'pointer';
       epEl.onclick = () => document.getElementById('report-modal')?.classList.remove('hidden');
     } else {
@@ -541,66 +486,13 @@
   }
 
   document.getElementById('tab-mapa')?.addEventListener('click', () => {
-    closeFullPage();
     setActiveTab('tab-mapa');
     document.getElementById('slot-right-sidebar').classList.add('hidden');
     document.getElementById('inspector-empty')?.classList.remove('hidden');
   });
 
   document.getElementById('btn-open-simulator')?.addEventListener('click', () => {
-    closeFullPage();
     setActiveTab('btn-open-simulator');
-  });
-
-  document.getElementById('btn-open-science')?.addEventListener('click', () => {
-    setActiveTab('btn-open-science');
-    window.SciencePaper?.open();
-  });
-
-  document.getElementById('btn-open-news').addEventListener('click', async () => {
-    setActiveTab('btn-open-news');
-    const res = await fetch('/api/news');
-    const data = await res.json();
-    const articles = data.articles || [];
-    const cats = ['Todas', ...Array.from(new Set(articles.map((a) => a.category).filter(Boolean)))];
-
-    const renderNewsGrid = (activeCat) => {
-      const filtered = activeCat === 'Todas' ? articles : articles.filter((a) => a.category === activeCat);
-      const cards = filtered
-        .map(
-          (a) => `
-          <a href="${safeHttpsUrl(a.url)}" target="_blank" rel="noopener noreferrer" class="news-card">
-            <div class="news-meta">
-              <strong style="color:#bae6fd;">${esc(a.source)}</strong>
-              <span>${esc(a.category)} · ${esc(a.date || 's/f')}${a.link_check && a.link_check !== 'ok_200' ? ' · ⚠️ sin verificar (403)' : ' · ✓ 200'}</span>
-            </div>
-            <div class="news-title">${esc(a.title)} ↗</div>
-          </a>`
-        )
-        .join('');
-      const gridEl = document.getElementById('news-cards-grid');
-      if (gridEl) gridEl.innerHTML = cards;
-    };
-
-    const filterBtns = cats
-      .map((c, idx) => `<button type="button" class="btn-mode news-cat-btn ${idx === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`)
-      .join('');
-
-    const html = `
-      <div class="epistemology-box">${esc(data.disclaimer)}</div>
-      <div class="news-filter-bar">${filterBtns}</div>
-      <div id="news-cards-grid" class="news-grid"></div>
-    `;
-    openFullPage('📰 Hemeroteca y Denuncias (Vista Completa)', data.case_name || 'Prensa vinculada', html, data);
-    renderNewsGrid('Todas');
-
-    document.querySelectorAll('.news-cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.news-cat-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderNewsGrid(btn.dataset.cat);
-      });
-    });
   });
 
   document.getElementById('btn-close-sidebar').addEventListener('click', () => {
@@ -613,36 +505,7 @@
     const title = document.getElementById('detail-title').textContent;
     const badge = document.getElementById('detail-badge').textContent;
     const bodyHtml = document.getElementById('detail-body').innerHTML;
-    const win = window.open('', '_blank', 'width=760,height=900');
-    if (!win) return;
-    win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Ficha Pública — ${esc(title)}</title>
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-      <style>
-        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;padding:24px;max-width:720px;margin:0 auto;line-height:1.45;}
-        h1{font-size:20px;margin:4px 0 12px;} .badge{font-size:12px;background:#e0f2fe;color:#0369a1;padding:3px 8px;border-radius:4px;display:inline-block;}
-        .metric-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13px;}
-        .epistemology-box{background:#fef3c7;border:1px solid #f59e0b;padding:10px;border-radius:6px;font-size:12px;margin:12px 0;}
-        .paper-meta-box{background:#f0f9ff;border:1px solid #38bdf8;padding:10px;border-radius:6px;font-size:12px;margin:10px 0;}
-        .paper-h3{font-size:15px;color:#0c4a6e;margin:16px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;}
-        .paper-h4{font-size:13px;color:#334155;margin:10px 0 4px;}
-        .paper-p{font-size:12.5px;color:#1e293b;margin:6px 0;}
-        .paper-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0;}
-        .paper-table th,.paper-table td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;}
-        .paper-table th{background:#f1f5f9;}
-        .paper-formula{background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12px;}
-        .paper-figure{margin:12px 0;border:1px solid #cbd5e1;border-radius:6px;padding:8px;page-break-inside:avoid;}
-        .paper-figure img{width:100%;max-width:100%;border-radius:4px;}
-        .paper-figure figcaption{font-size:11px;color:#475569;margin-top:6px;}
-        img{max-width:220px;} button{display:none;}
-      </style></head><body>
-      <div class="badge">${esc(badge)}</div>
-      <h1>${esc(title)}</h1>
-      <p style="font-size:12px;color:#475569;">Generado por Agua y Territorios · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
-      ${bodyHtml}
-      </body></html>`);
-    win.document.close();
-    win.focus();
-    setTimeout(() => win.print(), 250);
+    printDocument(badge, title, bodyHtml);
   });
 
   document.getElementById('btn-export-card').addEventListener('click', () => {
@@ -661,8 +524,6 @@
     map,
     reloadReports: loadCitizenReports,
     openPanel: openSidebar,
-    openFullPage,
-    closeFullPage,
     setExportPayload: (payload) => {
       selectedFeature = payload;
     },
@@ -703,12 +564,12 @@
   loadCitizenReports();
   syncStacPasses();
 
-  // Rutas directas desde el Landing (?view=ciencia | ?view=prensa | ?view=simulador)
+  // Rutas directas desde el Landing o marcadores antiguos
   const initialView = new URLSearchParams(window.location.search).get('view');
   if (initialView === 'ciencia') {
-    setTimeout(() => document.getElementById('btn-open-science')?.click(), 120);
+    window.location.replace('./ciencia.html');
   } else if (initialView === 'prensa') {
-    setTimeout(() => document.getElementById('btn-open-news')?.click(), 120);
+    window.location.replace('./prensa.html');
   } else if (initialView === 'simulador') {
     setTimeout(() => document.getElementById('btn-open-simulator')?.click(), 160);
   }

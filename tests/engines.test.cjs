@@ -94,18 +94,61 @@ test.before(async () => {
 });
 test.after(() => child && child.kill());
 
-test('servidor: solo sirve archivos públicos', async () => {
-  for (const p of ['/', '/app', '/landing', '/docs', '/ui/styles.css', '/js/engines/water-map-engine.js', '/js/engines/water-body-lens.js', '/js/ui/science-paper.js']) assert.equal(await req('GET', p), 200, p);
-  for (const p of ['/api/water/rm-rivers', '/api/water/timeseries', '/api/water/reservoirs', '/api/sma/points', '/api/water/geochem', '/api/telemetry']) assert.equal(await req('GET', p), 200, p);
-  for (const p of ['/server.cjs', '/package.json', '/README.md', '/scripts/sync_dga.py', '/data/citizen_reports.json', '/js/..%2f..%2fserver.cjs']) {
+function reqJson(method, urlPath, { body, headers } = {}) {
+  return new Promise((resolve, reject) => {
+    const r = http.request({ host: '127.0.0.1', port: PORT, path: urlPath, method, headers: { 'Content-Type': 'application/json', ...headers } }, (res) => {
+      let raw = '';
+      res.on('data', (c) => (raw += c));
+      res.on('end', () => {
+        let json = null;
+        try { json = JSON.parse(raw); } catch {}
+        resolve({ status: res.statusCode, json });
+      });
+    });
+    r.on('error', reject);
+    if (body) r.write(JSON.stringify(body));
+    r.end();
+  });
+}
+
+test('servidor: solo sirve archivos públicos y páginas standalone v0.6', async () => {
+  for (const p of [
+    '/', '/app', '/app.html', '/landing', '/ciencia', '/ciencia.html', '/docs', '/prensa', '/prensa.html',
+    '/ui/styles.css', '/ui/academic.css', '/js/ui/comments-widget.js',
+    '/js/engines/water-map-engine.js', '/js/engines/water-body-lens.js',
+  ]) assert.equal(await req('GET', p), 200, p);
+  for (const p of [
+    '/api/water/rm-rivers', '/api/water/timeseries', '/api/water/reservoirs',
+    '/api/sma/points', '/api/water/geochem', '/api/telemetry', '/api/reports', '/api/comments',
+  ]) assert.equal(await req('GET', p), 200, p);
+  for (const p of [
+    '/server.cjs', '/package.json', '/README.md', '/scripts/sync_dga.py',
+    '/data/citizen_reports.json', '/data/comments.json', '/js/..%2f..%2fserver.cjs',
+  ]) {
     assert.equal(await req('GET', p), 404, p);
   }
 });
 
-test('servidor: rechaza reportes inválidos y orígenes externos', async () => {
+test('servidor: devuelve al menos 3 reportes semilla y comentarios filtrables', async () => {
+  const repRes = await reqJson('GET', '/api/reports');
+  assert.equal(repRes.status, 200);
+  assert.ok(Array.isArray(repRes.json?.reports) && repRes.json.reports.length >= 3);
+
+  const cmtRes = await reqJson('GET', '/api/comments?target_type=report&target_id=rep_seed_arrayan');
+  assert.equal(cmtRes.status, 200);
+  assert.ok(Array.isArray(cmtRes.json?.comments) && cmtRes.json.comments.length >= 1);
+});
+
+test('servidor: rechaza reportes y comentarios inválidos u orígenes externos', async () => {
   const ok = { lat: -33.4, lon: -70.5, visual_color: 'turbio_ocre' };
   assert.equal(await req('POST', '/api/reports', { body: { ...ok, lat: 0, lon: 0 } }), 400);
   assert.equal(await req('POST', '/api/reports', { body: { ...ok, visual_color: '<img onerror=x>' } }), 400);
   assert.equal(await req('POST', '/api/reports', { body: { ...ok, ph_opt: 99 } }), 400);
   assert.equal(await req('POST', '/api/reports', { body: ok, headers: { Origin: 'http://evil.example' } }), 403);
+
+  const okCmt = { target_type: 'news', target_id: 'news_0', author: 'Test', body: 'Comentario válido de prueba.' };
+  assert.equal(await req('POST', '/api/comments', { body: { ...okCmt, target_type: 'other' } }), 400);
+  assert.equal(await req('POST', '/api/comments', { body: { ...okCmt, author: 'A' } }), 400);
+  assert.equal(await req('POST', '/api/comments', { body: { ...okCmt, body: 'hi' } }), 400);
+  assert.equal(await req('POST', '/api/comments', { body: okCmt, headers: { Origin: 'http://evil.example' } }), 403);
 });

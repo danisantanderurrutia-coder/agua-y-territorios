@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prensa y Denuncias — Agua y Territorios</title>
+  <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
+  <link rel="apple-touch-icon" href="./ui/logo-agua.png?v=2" />
+  <link rel="stylesheet" href="./ui/academic.css" />
+</head>
+<body>
+  <header class="acad-header">
+    <div class="acad-header-inner">
+      <a class="brand-link" href="./" title="Volver a la portada">
+        <img src="./ui/logo-agua.png?v=2" alt="Agua y Territorios" />
+        <span>Agua y Territorios</span>
+      </a>
+      <nav class="acad-nav" aria-label="Navegación">
+        <a href="./">Portada</a>
+        <a href="./app.html">Visor Satelital</a>
+        <a href="./ciencia.html">Documentación</a>
+        <a href="./prensa.html" class="active">Prensa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="paper-sheet">
+    <div class="paper-kicker">Hemeroteca Abierta · Seguimiento de Casos</div>
+    <h1 class="paper-title" id="news-case-title">Crisis Río Mapocho — Zona Los Bronces (Dic 2026)</h1>
+    <div class="paper-authors">
+      <span>Recopilación atribuida por medio · Verificación HTTP automática · Conversación ciudadana abierta</span>
+      <a href="./app.html" class="btn-acad primary no-print">Ver en el Visor →</a>
+    </div>
+
+    <div id="news-disclaimer" class="abstract-box">Cargando nota de neutralidad editorial...</div>
+
+    <div id="news-filters" class="filter-bar" role="group" aria-label="Filtrar por categoría"></div>
+    <div id="news-list" class="news-list">Cargando artículos...</div>
+  </main>
+
+  <footer class="acad-footer">
+    <span>Creado por <strong>Daniel Santander</strong> · Agua y Territorios</span>
+    <a href="./ciencia.html" style="color:inherit;">Leer Metodología IMRaD →</a>
+  </footer>
+
+  <script src="./js/engines/static-api-shim.js"></script>
+  <script src="./js/ui/comments-widget.js"></script>
+  <script>
+    (async function () {
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const safeHttps = (u) => (/^https:\/\//i.test(String(u || '')) ? esc(u) : '#');
+
+      const res = await fetch('/api/news');
+      const data = await res.json();
+      const articles = (data.articles || []).map((a, idx) => ({ ...a, news_id: `news_${idx}` }));
+
+      document.getElementById('news-case-title').textContent = data.case_name || 'Prensa vinculada';
+      document.getElementById('news-disclaimer').textContent = data.disclaimer || '';
+
+      const cats = ['Todas', ...Array.from(new Set(articles.map((a) => a.category).filter(Boolean)))];
+      const filtersEl = document.getElementById('news-filters');
+      const listEl = document.getElementById('news-list');
+
+      // Cargar conteos iniciales de comentarios de prensa
+      const allNewsComments = await window.AguaComments.loadComments('news', '');
+      const counts = {};
+      allNewsComments.forEach((c) => { counts[c.target_id] = (counts[c.target_id] || 0) + 1; });
+
+      function renderArticles(cat) {
+        const subset = cat === 'Todas' ? articles : articles.filter((a) => a.category === cat);
+        listEl.innerHTML = subset.map((a) => {
+          const checkTxt = a.link_check && a.link_check !== 'ok_200' ? '⚠️ sin verificar (403)' : '✓ enlace 200';
+          const cnt = counts[a.news_id] || 0;
+          return `
+            <article class="news-item">
+              <div class="news-item-top">
+                <strong>${esc(a.source)}</strong>
+                <span>${esc(a.category)} · ${esc(a.date || 's/f')} · ${checkTxt}</span>
+              </div>
+              <a class="news-item-title" href="${safeHttps(a.url)}" target="_blank" rel="noopener noreferrer">
+                ${esc(a.title)} ↗
+              </a>
+              <div class="news-item-footer">
+                <button type="button" class="btn-acad btn-toggle-cmt" data-id="${esc(a.news_id)}">
+                  Comentarios (${cnt})
+                </button>
+                <a class="btn-acad" href="${safeHttps(a.url)}" target="_blank" rel="noopener noreferrer">Leer medio original ↗</a>
+              </div>
+              <div class="cmt-slot hidden" id="slot-${esc(a.news_id)}"></div>
+            </article>`;
+        }).join('');
+
+        listEl.querySelectorAll('.btn-toggle-cmt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const slot = document.getElementById(`slot-${id}`);
+            if (!slot) return;
+            const opening = slot.classList.contains('hidden');
+            slot.classList.toggle('hidden', !opening);
+            if (opening && !slot.dataset.mounted) {
+              slot.dataset.mounted = '1';
+              window.AguaComments.mount(slot, 'news', id, (newCount) => {
+                counts[id] = newCount;
+                btn.textContent = `Comentarios (${newCount})`;
+              });
+            }
+          });
+        });
+      }
+
+      filtersEl.innerHTML = cats.map((c, i) => `<button type="button" class="filter-pill ${i === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+      filtersEl.querySelectorAll('.filter-pill').forEach((p) => {
+        p.addEventListener('click', () => {
+          filtersEl.querySelectorAll('.filter-pill').forEach((x) => x.classList.remove('active'));
+          p.classList.add('active');
+          renderArticles(p.dataset.cat);
+        });
+      });
+
+      renderArticles('Todas');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rep_seed_arrayan",
+    "location_label": "Puente El Arrayán — Río Mapocho",
+    "lat": -33.3725,
+    "lon": -70.481,
+    "timestamp_utc": "2026-12-20T14:30:00Z",
+    "visual_color": "turbio_ocre",
+    "odor_or_foam": false,
+    "ph_opt": 7.5,
+    "ec_us_cm_opt": 540,
+    "notes": "Ejemplo de demostración: agua con coloración ocre-grisácea más densa que lo habitual bajo el puente El Arrayán, sedimento fino visible en la orilla.",
+    "is_demo_seed": true,
+    "evidence_tier": "citizen_observation",
+    "evidence_label": "Observación Ciudadana (Ejemplo de demostración)"
+  },
+  {
+    "id": "rep_seed_corral",
+    "location_label": "Confluencia Corral Quemado",
+    "lat": -33.342,
+    "lon": -70.3845,
+    "timestamp_utc": "2026-12-19T17:15:00Z",
+    "visual_color": "lechoso_metalico",
+    "odor_or_foam": true,
+    "ph_opt": 7.1,
+    "ec_us_cm_opt": 690,
+    "notes": "Ejemplo de demostración: en la confluencia Corral Quemado se observa contraste de color entre el Estero San Francisco y el Río Molina, con depósito fino en piedras.",
+    "is_demo_seed": true,
+    "evidence_tier": "citizen_observation",
+    "evidence_label": "Observación Ciudadana (Ejemplo de demostración)"
+  },
+  {
+    "id": "rep_seed_vitacura",
+    "location_label": "Parque Bicentenario — Vitacura",
+    "lat": -33.4018,
+    "lon": -70.601,
+    "timestamp_utc": "2026-12-21T12:40:00Z",
+    "visual_color": "turbio_ocre",
+    "odor_or_foam": true,
+    "ph_opt": null,
+    "ec_us_cm_opt": null,
+    "notes": "Ejemplo de demostración: espuma blanca persistente en tramo canalizado frente al Parque Bicentenario y olor mineral leve al mediodía.",
+    "is_demo_seed": true,
+    "evidence_tier": "citizen_observation",
+    "evidence_label": "Observación Ciudadana (Ejemplo de demostración)"
+  }
+]

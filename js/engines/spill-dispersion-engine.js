@@ -210,7 +210,7 @@
             <input id="sim-ha" type="number" min="1" max="5000" value="120" />
           </label>
         </div>
-        <label class="checkbox-row" style="margin-top:4px;padding:6px 8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:7px;">
+        <label class="checkbox-row" style="margin-top:4px;padding:7px 9px;background:#f0fdf4;border:1px solid #86efac;border-radius:7px;color:#166534 !important;">
           <input type="checkbox" id="sim-nbs-active" />
           <span>🌿 Activar Regeneración (Humedal de Depuración)</span>
         </label>
@@ -294,21 +294,21 @@
         ? `
         <div class="metric-row" style="border-color:${nch.border};background:${nch.bg};flex-direction:column;gap:3px;">
           <span style="font-weight:700;color:${nch.color};font-size:12.5px;">${nch.badge}</span>
-          <span style="font-size:11px;color:#cbd5e1;">${nch.reasons}</span>
+          <span style="font-size:11.5px;color:#244361;">${nch.reasons}</span>
         </div>`
         : '';
 
       const nbsHtml = nbs
         ? `
-        <div class="metric-row" style="border-color:#22c55e;background:rgba(34,197,94,0.12);">
-          <span class="metric-label" style="color:#bbf7d0;font-weight:600;">🌿 Remoción estimada (k-C*)</span>
-          <span class="tabular-nums" style="font-weight:700;color:#bbf7d0;">-${nbs.removal_pct}% carga</span>
+        <div class="metric-row" style="border-color:#22c55e;background:#f0fdf4;">
+          <span class="metric-label" style="color:#166534;font-weight:600;">🌿 Remoción estimada (k-C*)</span>
+          <span class="tabular-nums" style="font-weight:700;color:#166534;">-${nbs.removal_pct}% carga</span>
         </div>
-        <div class="metric-row" style="border-color:#22c55e;background:rgba(34,197,94,0.12);">
-          <span class="metric-label" style="color:#bbf7d0;font-weight:600;">Ahorro agrícola evitado</span>
-          <span class="tabular-nums" style="font-weight:700;color:#bbf7d0;">${formatClp(savedClp)}</span>
+        <div class="metric-row" style="border-color:#22c55e;background:#f0fdf4;">
+          <span class="metric-label" style="color:#166534;font-weight:600;">Ahorro agrícola evitado</span>
+          <span class="tabular-nums" style="font-weight:700;color:#166534;">${formatClp(savedClp)}</span>
         </div>
-        <div style="font-size:11.5px;color:#94a3b8;">${nbs.technical_note}</div>
+        <div style="font-size:11.5px;color:#3b5570;">${nbs.technical_note}</div>
       `
         : '';
 
@@ -319,26 +319,26 @@
         .filter((r) => r.km > originKm)
         .map((r) => {
           const hrs = ((r.km - originKm) * 1000) / (1.15 * 3600);
-          return `<div style="display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
+          return `<div style="display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid #d3e3f2;color:#244361;">
             <span>${r.name}</span>
-            <strong class="tabular-nums" style="white-space:nowrap;margin-left:8px;">~${hrs.toFixed(1)} h</strong>
+            <strong class="tabular-nums" style="white-space:nowrap;margin-left:8px;color:#0f2942;">~${hrs.toFixed(1)} h</strong>
           </div>`;
         })
         .join('');
 
       const receptorsHtml = hitReceptors
         ? `<div class="metric-row" style="flex-direction:column;gap:4px;">
-            <span class="metric-label" style="font-weight:600;color:#cbd5e1;">Bocatomas y receptores aguas abajo (Q DGA: ${dgaBaseFlowM3s} m³/s)</span>
+            <span class="metric-label" style="font-weight:700;color:#0f2942;">Bocatomas y receptores aguas abajo (Q DGA: ${dgaBaseFlowM3s} m³/s)</span>
             ${hitReceptors}
           </div>`
         : '';
 
       const geoScen = geochemData?.scenarios?.[typeKey];
       const geochemHtml = geoScen
-        ? `<div class="metric-row" style="flex-direction:column;gap:4px;border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.08);">
-            <span class="metric-label" style="color:#d8b4fe;font-weight:600;">⚗️ Geoquímica de mezcla (PHREEQC referencial)</span>
-            <span style="font-size:11.5px;color:#e2e8f0;">${geoScen.buffering_note}</span>
-            <span style="font-size:11px;color:#94a3b8;">${geoScen.fe_precip_note}</span>
+        ? `<div class="metric-row" style="flex-direction:column;gap:4px;border-color:#c4b5fd;background:#f5f3ff;">
+            <span class="metric-label" style="color:#5b21b6;font-weight:700;">⚗️ Geoquímica de mezcla (PHREEQC referencial)</span>
+            <span style="font-size:11.5px;color:#3b0764;">${geoScen.buffering_note}</span>
+            <span style="font-size:11px;color:#4c1d95;">${geoScen.fe_precip_note}</span>
           </div>`
         : '';
 
@@ -352,9 +352,9 @@
         <div class="metric-row"><span class="metric-label">Daño riego / goteros (SST)</span><span class="tabular-nums">$${activeCosts.clogging_usd_ha} USD/ha</span></div>
         <div class="metric-row"><span class="metric-label">Riesgo inocuidad / rechazo</span><span class="tabular-nums">$${activeCosts.safety_risk_usd_ha} USD/ha</span></div>
         <div class="metric-row"><span class="metric-label">Remediación / lavado suelo</span><span class="tabular-nums">$${activeCosts.remediation_usd_ha} USD/ha</span></div>
-        <div class="metric-row" style="border-color:#f59e0b;background:rgba(245,158,11,0.12);">
-          <span class="metric-label" style="color:#fde68a;font-weight:600;">Impacto ${nbs ? 'con NbS' : 'sin intervención'} (${activeCosts.hectares} ha)</span>
-          <span class="tabular-nums" style="font-weight:700;color:#fde68a;">${formatClp(activeCosts.total_clp)}</span>
+        <div class="metric-row" style="border-color:#f59e0b;background:#fffbeb;">
+          <span class="metric-label" style="color:#92400e;font-weight:700;">Impacto ${nbs ? 'con NbS' : 'sin intervención'} (${activeCosts.hectares} ha)</span>
+          <span class="tabular-nums" style="font-weight:700;color:#92400e;">${formatClp(activeCosts.total_clp)}</span>
         </div>
         ${nbsHtml}
         <button type="button" id="btn-clear-plume" class="btn-secondary full-width" style="margin-top:4px;">Limpiar pluma del mapa</button>

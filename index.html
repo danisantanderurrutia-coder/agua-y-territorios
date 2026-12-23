@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agua y Territorios</title>
   <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
+  <link rel="apple-touch-icon" href="./ui/logo-agua.png?v=2" />
   <style>
     :root {
       --paper: #f6f5f1;
+      --surface: #ffffff;
       --ink: #111820;
       --muted: #5b6570;
       --line: rgba(17, 24, 32, 0.13);
-      --accent: #164e63;
+      --accent: #0369a1;
       --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -27,13 +29,8 @@
       min-height: 100vh;
     }
 
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
 
-    /* Barra superior ultra-sobria */
     header {
       padding: 26px 0;
       display: flex;
@@ -42,219 +39,110 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 30px; height: 30px; border-radius: 6px; display: block; }
+    .brand span { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      display: block;
-    }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { font-size: 13.5px; color: var(--muted); text-decoration: none; transition: color 140ms ease; }
+    nav a:hover { color: var(--ink); }
 
-    .brand span {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      font-size: 13.5px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 140ms ease;
-    }
-
-    nav a:hover {
-      color: var(--ink);
-    }
-
-    /* Hero editorial con mucho aire */
     .hero {
-      padding: 72px 0 52px;
+      padding: 68px 0 48px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 40px;
       align-items: end;
     }
 
-    h1 {
-      font-size: clamp(32px, 4.6vw, 50px);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
+    h1 { font-size: clamp(32px, 4.6vw, 50px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; }
 
-    .hero-side {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .hero-side { display: flex; flex-direction: column; gap: 20px; }
+    .hero-side p { font-size: 15px; color: var(--muted); line-height: 1.58; }
 
-    .hero-side p {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
     .btn-enter {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 13.5px;
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; background: var(--ink); color: var(--paper);
+      font-size: 13.5px; font-weight: 500; text-decoration: none; border-radius: 6px;
+      border: none; cursor: pointer; font-family: inherit;
       transition: background-color 140ms ease;
     }
+    .btn-enter:hover { background: var(--accent); }
 
-    .btn-enter:hover {
-      background: var(--accent);
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; background: transparent; color: var(--ink);
+      font-size: 13.5px; font-weight: 500; text-decoration: none; border-radius: 6px;
+      border: 1px solid rgba(17, 24, 32, 0.28); cursor: pointer; font-family: inherit;
+      transition: border-color 140ms ease, color 140ms ease;
     }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .link-quiet {
-      font-size: 13.5px;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(17, 24, 32, 0.35);
-      padding-bottom: 2px;
-      transition: border-color 140ms ease;
-    }
-
-    .link-quiet:hover {
-      border-color: var(--ink);
-    }
-
-    /* Pieza visual única: captura real sin adornos */
-    .stage {
-      margin-bottom: 56px;
-    }
-
+    .stage { margin-bottom: 52px; }
     .stage-frame {
-      display: block;
+      display: block; border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden; background: #0f1720;
+    }
+    .stage-frame img { width: 100%; display: block; }
+    .stage-caption {
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    }
+
+    .index-list { border-top: 1px solid var(--line); margin-bottom: 56px; }
+    .index-row {
+      display: grid; grid-template-columns: 260px 1fr auto; gap: 20px; align-items: baseline;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+      text-decoration: none; color: inherit; transition: padding-left 140ms ease;
+    }
+    .index-row:hover { padding-left: 6px; }
+    .index-row:hover .index-arrow { color: var(--accent); }
+    .index-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .index-desc { font-size: 14px; color: var(--muted); }
+    .index-arrow { font-size: 15px; color: var(--muted); }
+
+    /* Sección sobria de Reporte Ciudadano directo en el Landing */
+    .report-section {
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
-      overflow: hidden;
-      background: #0f1720;
-    }
-
-    .stage-frame img {
-      width: 100%;
-      display: block;
-    }
-
-    .stage-caption {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Índice editorial minimalista (cero tarjetas repetitivas) */
-    .index-list {
-      border-top: 1px solid var(--line);
-      margin-bottom: 64px;
-    }
-
-    .index-row {
+      padding: 28px 30px;
+      margin-bottom: 56px;
       display: grid;
-      grid-template-columns: 260px 1fr auto;
-      gap: 20px;
-      align-items: baseline;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      color: inherit;
-      transition: padding-left 140ms ease;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
     }
-
-    .index-row:hover {
-      padding-left: 6px;
+    .report-copy h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .report-copy p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .report-form { display: flex; flex-direction: column; gap: 10px; }
+    .report-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .report-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .report-form input, .report-form select, .report-form textarea {
+      font-family: inherit; font-size: 13px; padding: 8px 10px;
+      border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
     }
+    .report-check { flex-direction: row !important; align-items: center; gap: 8px !important; color: var(--ink) !important; }
+    .report-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .report-feedback { font-size: 12.5px; color: var(--accent); }
 
-    .index-row:hover .index-arrow {
-      color: var(--accent);
-    }
-
-    .index-title {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .index-desc {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .index-arrow {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* Colofón sobrio */
     footer {
       padding: 24px 0 42px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--muted);
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--muted);
     }
-
-    footer a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(17, 24, 32, 0.25);
-    }
-
-    .note-epist {
-      max-width: 560px;
-    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(17, 24, 32, 0.25); }
+    .note-epist { max-width: 560px; }
 
     @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 48px 0 36px;
-        gap: 22px;
-      }
-      .index-row {
-        grid-template-columns: 1fr auto;
-        gap: 6px 12px;
-      }
-      .index-desc {
-        grid-column: 1 / -1;
-      }
-      nav {
-        gap: 16px;
-      }
+      .hero, .report-section { grid-template-columns: 1fr; gap: 22px; }
+      .hero { padding: 48px 0 36px; }
+      .index-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+      .index-desc { grid-column: 1 / -1; }
+      nav { gap: 14px; }
     }
   </style>
 </head>
@@ -267,8 +155,9 @@
       </a>
       <nav aria-label="Navegación principal">
         <a href="./app.html">Visor</a>
-        <a href="./app.html?view=ciencia">Documentación</a>
-        <a href="./app.html?view=prensa">Prensa</a>
+        <a href="./ciencia.html">Documentación</a>
+        <a href="./prensa.html">Prensa</a>
+        <a href="#reportar">Reportar</a>
       </nav>
     </header>
 
@@ -281,7 +170,7 @@
           </p>
           <div class="actions">
             <a class="btn-enter" href="./app.html">Entrar al visor →</a>
-            <a class="link-quiet" href="./app.html?view=ciencia">Leer documentación</a>
+            <a class="btn-outline" href="#reportar">Reportar en terreno</a>
           </div>
         </div>
       </section>
@@ -299,7 +188,7 @@
       <section class="index-list" aria-label="Accesos directos">
         <a class="index-row" href="./app.html">
           <span class="index-title">Visor satelital y cauces RM</span>
-          <span class="index-desc">51 cauces de la Región Metropolitana, 8 estaciones del Mapocho, reservorios y evolución óptica del último mes.</span>
+          <span class="index-desc">51 cauces de la Región Metropolitana, 8 estaciones del Mapocho, reservorios y reportes ciudadanos sobre el mapa.</span>
           <span class="index-arrow">→</span>
         </a>
         <a class="index-row" href="./app.html?view=simulador">
@@ -307,16 +196,75 @@
           <span class="index-desc">Dispersión fluvial 1D, aptitud de riego NCh 1333, geoquímica referencial PHREEQC y humedales de depuración.</span>
           <span class="index-arrow">→</span>
         </a>
-        <a class="index-row" href="./app.html?view=ciencia">
+        <a class="index-row" href="./ciencia.html">
           <span class="index-title">Paper IMRaD y manual</span>
-          <span class="index-desc">Guía en lenguaje simple, matriz de bandas, fórmulas en LaTeX, origen de datos y límites científicos.</span>
+          <span class="index-desc">Documento académico independiente con guía simple, fórmulas en LaTeX, origen de datos y límites científicos.</span>
           <span class="index-arrow">→</span>
         </a>
-        <a class="index-row" href="./app.html?view=prensa">
+        <a class="index-row" href="./prensa.html">
           <span class="index-title">Hemeroteca caso Los Bronces</span>
-          <span class="index-desc">13 artículos de prensa nacional e internacional atribuidos por medio y verificados automáticamente.</span>
+          <span class="index-desc">13 artículos de prensa atribuidos, verificación automática de enlaces y conversación comunitaria.</span>
           <span class="index-arrow">→</span>
         </a>
+      </section>
+
+      <!-- Reportar en terreno directamente desde la portada -->
+      <section id="reportar" class="report-section" aria-label="Reportar observación en terreno">
+        <div class="report-copy">
+          <h2>Reportar en terreno</h2>
+          <p>
+            Cuando las nubes cubren el satélite o el río es demasiado angosto para 10 m/px, las observaciones ciudadanas georreferenciadas permiten registrar cambios de color, espuma o mediciones portátiles. Tu reporte aparece inmediatamente sobre el mapa y puede ser comentado por otros vecinos.
+          </p>
+          <a class="btn-outline" href="./app.html">Ver reportes en el mapa →</a>
+        </div>
+
+        <form id="landing-report-form" class="report-form">
+          <label>Sector de referencia rápido (o edita coordenadas)
+            <select id="land-preset">
+              <option value="-33.3725,-70.4810">Puente El Arrayán / La Ermita</option>
+              <option value="-33.3420,-70.3845">Confluencia Corral Quemado</option>
+              <option value="-33.4018,-70.6010">Parque Bicentenario / Vitacura</option>
+              <option value="-33.4480,-70.7750">Pudahuel / Maipú Poniente</option>
+            </select>
+          </label>
+          <div class="report-row">
+            <label>Latitud
+              <input type="number" step="any" name="lat" id="land-lat" required value="-33.3725" />
+            </label>
+            <label>Longitud
+              <input type="number" step="any" name="lon" id="land-lon" required value="-70.4810" />
+            </label>
+          </div>
+          <label>Color visual observado
+            <select name="visual_color">
+              <option value="claro_transparente">Claro / Transparente</option>
+              <option value="gris_glaciar">Gris glaciar (deshielo normal)</option>
+              <option value="turbio_ocre" selected>Turbio ocre / arcilloso</option>
+              <option value="lechoso_metalico">Gris lechoso / metálico inusual</option>
+              <option value="verde_algal">Verdoso / floración algal</option>
+            </select>
+          </label>
+          <label class="report-check">
+            <input type="checkbox" name="odor_or_foam" id="land-odor" />
+            <span>Presencia de olor químico o espuma inusual</span>
+          </label>
+          <div class="report-row">
+            <label>pH (opcional)
+              <input type="number" step="0.1" min="0" max="14" name="ph_opt" placeholder="Ej: 7.4" />
+            </label>
+            <label>Conductividad µS/cm (opcional)
+              <input type="number" step="1" min="0" name="ec_us_cm_opt" placeholder="Ej: 480" />
+            </label>
+          </div>
+          <label>Descripción breve
+            <textarea name="notes" rows="2" placeholder="Describe qué observaste y el punto exacto..."></textarea>
+          </label>
+          <div class="report-actions">
+            <button type="button" id="land-gps" class="btn-outline" style="padding:7px 12px;font-size:12.5px;">Usar mi GPS</button>
+            <button type="submit" class="btn-enter" style="padding:9px 16px;">Publicar reporte</button>
+          </div>
+          <div id="land-feedback" class="report-feedback"></div>
+        </form>
       </section>
     </main>
 
@@ -329,5 +277,56 @@
       </div>
     </footer>
   </div>
+
+  <script src="./js/engines/static-api-shim.js"></script>
+  <script>
+    (function () {
+      const preset = document.getElementById('land-preset');
+      const latEl = document.getElementById('land-lat');
+      const lonEl = document.getElementById('land-lon');
+      const fb = document.getElementById('land-feedback');
+
+      preset?.addEventListener('change', () => {
+        const [lat, lon] = preset.value.split(',');
+        latEl.value = lat;
+        lonEl.value = lon;
+      });
+
+      document.getElementById('land-gps')?.addEventListener('click', () => {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition((pos) => {
+          latEl.value = pos.coords.latitude.toFixed(5);
+          lonEl.value = pos.coords.longitude.toFixed(5);
+        });
+      });
+
+      document.getElementById('landing-report-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const fd = new FormData(form);
+        fb.textContent = 'Publicando observación...';
+        const resp = await fetch('/api/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lat: Number(fd.get('lat')),
+            lon: Number(fd.get('lon')),
+            visual_color: fd.get('visual_color'),
+            odor_or_foam: document.getElementById('land-odor').checked,
+            ph_opt: fd.get('ph_opt'),
+            ec_us_cm_opt: fd.get('ec_us_cm_opt'),
+            notes: fd.get('notes'),
+          }),
+        });
+        if (resp.ok) {
+          form.reset();
+          fb.innerHTML = 'Reporte publicado correctamente. <a href="./app.html" style="color:inherit;font-weight:600;">Verlo en el mapa →</a>';
+        } else {
+          const err = await resp.json().catch(() => ({}));
+          fb.textContent = err.error || 'Error al publicar reporte';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

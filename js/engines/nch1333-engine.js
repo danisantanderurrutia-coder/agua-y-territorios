@@ -45,20 +45,20 @@
       apto: {
         badge: '🟢 Apto Riego (Referencial NCh 1333)',
         border: '#22c55e',
-        bg: 'rgba(34, 197, 94, 0.12)',
-        color: '#bbf7d0',
+        bg: '#f0fdf4',
+        color: '#166534',
       },
       restriccion: {
         badge: '🟡 Restricción Moderada (NCh 1333)',
         border: '#f59e0b',
-        bg: 'rgba(245, 158, 11, 0.12)',
-        color: '#fde68a',
+        bg: '#fffbeb',
+        color: '#92400e',
       },
       no_apto: {
         badge: '🔴 No Apto Riego (Alerta NCh 1333)',
         border: '#ef4444',
-        bg: 'rgba(239, 68, 68, 0.14)',
-        color: '#fecaca',
+        bg: '#fef2f2',
+        color: '#991b1b',
       },
     }[level];
 

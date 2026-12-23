@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agua y Territorios — Monitoreo Satelital y Ciudadano</title>
+  <title>Agua y Territorios — Visor Satelital y Simulador</title>
   <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
+  <link rel="apple-touch-icon" href="./ui/logo-agua.png?v=2" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="./ui/styles.css" />
 </head>
 <body>
@@ -15,29 +15,26 @@
   <!-- Observatorio Flotante del Cuerpo de Agua (Derecha del Mapa) -->
   <aside id="water-body-lens" class="water-lens hidden" aria-label="Evolución temporal del cuerpo de agua"></aside>
 
-  <!-- Lector a Pantalla Completa (Prensa y Ciencia fuera del modo satelital) -->
-  <main id="fullpage-reader" class="fullpage-reader hidden" aria-label="Lector editorial completo"></main>
-
-  <!-- Menú Lateral Izquierdo Fijo (Siempre Abierto) -->
+  <!-- Menú Lateral Izquierdo Fijo (Tema Claro Blanco y Azul, Siempre Abierto) -->
   <aside id="unified-left-panel" class="sidebar-dock" aria-label="Menú principal Agua y Territorios">
-    <!-- 1. Cabecera con Logo 3 arriba + Selector de Cuenca -->
+    <!-- 1. Cabecera con Logo clickable a Portada + Selector de Cuenca -->
     <header id="slot-top-dock" class="panel-section">
       <div class="brand">
-        <img src="./ui/logo-agua.png?v=2" alt="Logo Agua y Territorios" class="brand-logo" />
+        <a href="./" class="brand-home" title="Volver a la portada de Agua y Territorios">
+          <img src="./ui/logo-agua.png?v=2" alt="Logo Agua y Territorios" class="brand-logo" />
+        </a>
         <div class="brand-text">
-          <h1>Agua y Territorios</h1>
+          <a href="./" class="brand-title-link" title="Volver a la portada"><h1>Agua y Territorios</h1></a>
           <select id="basin-selector" class="basin-select" aria-label="Seleccionar cuenca o cuerpo de agua">
             <option value="mapocho">Río Mapocho — Zona Los Bronces</option>
           </select>
         </div>
       </div>
 
-      <!-- Navegación clara en 4 pestañas -->
-      <nav class="nav-tabs" role="tablist" aria-label="Secciones principales">
-        <button id="tab-mapa" class="nav-tab active" role="tab" aria-selected="true">🛰️ Mapa</button>
-        <button id="btn-open-simulator" class="nav-tab" role="tab" aria-selected="false">🧪 Simulador</button>
-        <button id="btn-open-news" class="nav-tab" role="tab" aria-selected="false">📰 Prensa</button>
-        <button id="btn-open-science" class="nav-tab" role="tab" aria-selected="false">📄 Ciencia</button>
+      <!-- Navegación en 2 pestañas operativas: Mapa y Simulador -->
+      <nav class="nav-tabs" role="tablist" aria-label="Secciones del visor">
+        <button id="tab-mapa" class="nav-tab active" role="tab" aria-selected="true">Mapa</button>
+        <button id="btn-open-simulator" class="nav-tab" role="tab" aria-selected="false">Simulador</button>
       </nav>
     </header>
 
@@ -78,10 +75,10 @@
       </div>
     </div>
 
-    <!-- 3. Área central desplazable: Ficha / Simulador / Prensa -->
+    <!-- 3. Área central desplazable: Ficha Técnica / Reporte + Comentarios / Simulador -->
     <section id="panel-content-area" class="panel-scroll">
       <div id="inspector-empty" class="empty-hint">
-        Haz clic en cualquier punto del mapa (estación satelital, DGA o reporte ciudadano) para ver su ficha técnica.
+        Haz clic en cualquier punto del mapa (estación satelital, DGA, sonda o reporte ciudadano azul) para ver su ficha técnica y comentarios.
       </div>
 
       <div id="slot-right-sidebar" class="inspector-inline hidden" aria-label="Ficha de inspección">
@@ -100,11 +97,14 @@
       </div>
     </section>
 
-    <!-- 4. Pie fijo: Botón Reporte Ciudadano + Créditos -->
+    <!-- 4. Pie fijo: Botón Reporte Ciudadano + Créditos y Enlaces a Portada/Paper/Prensa -->
     <footer class="panel-credits-footer">
       <button id="btn-open-report" class="btn-primary full-width">+ Reportar en Terreno</button>
       <div class="credits-line">
-        Creado por <strong>Daniel Santander</strong> · <a href="./" class="credits-link">Portada</a>
+        Creado por <strong>Daniel Santander</strong> ·
+        <a href="./" class="credits-link">Portada</a> ·
+        <a href="./ciencia.html" class="credits-link">Paper</a> ·
+        <a href="./prensa.html" class="credits-link">Prensa</a>
       </div>
     </footer>
   </aside>
@@ -159,12 +159,11 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="./js/engines/static-api-shim.js"></script>
+  <script src="./js/ui/comments-widget.js"></script>
   <script src="./js/engines/water-map-engine.js"></script>
   <script src="./js/engines/river-particles-layer.js"></script>
   <script src="./js/engines/water-body-lens.js"></script>
-  <script src="./js/ui/science-paper.js"></script>
   <script src="./js/engines/titiler-layer.js"></script>
   <script src="./js/engines/nch1333-engine.js"></script>
   <script src="./js/engines/agri-cost-engine.js"></script>
