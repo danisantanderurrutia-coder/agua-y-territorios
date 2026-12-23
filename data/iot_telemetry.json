@@ -1,0 +1,16 @@
+[
+  {
+    "id": "iot_demo_arrayan_01",
+    "station_id": "AYT-ESP32-ARRAYAN-01",
+    "hardware_model": "KnowFlow / ESP32 + Sondas NTU/CE/pH (Demo esquema OGC SensorThings)",
+    "lat": -33.3728,
+    "lon": -70.4785,
+    "timestamp_utc": "2026-12-22T18:00:00Z",
+    "turbidity_ntu": 42.5,
+    "ph": 7.6,
+    "ec_us_cm": 510,
+    "temp_c": 14.8,
+    "is_demo_schema": true,
+    "evidence_label": "📡 Sonda Comunitaria en Terreno (Esquema de ejemplo OGC SensorThings)"
+  }
+]

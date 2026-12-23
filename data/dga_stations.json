@@ -1,0 +1,34 @@
+{
+  "source": "DGA Chile — Red Hidrométrica Pública (Referencia de cruce)",
+  "note": "Códigos y ubicación contrastados con fuentes secundarias. Los caudales son valores referenciales NO oficiales: cargar CSV reales en data/raw_dga/ y ejecutar scripts/sync_dga.py.",
+  "synced_utc": "2026-12-22T22:34:30.033645+00:00",
+  "csv_stations_updated": 0,
+  "stations": [
+    {
+      "code": "05722002-3",
+      "name": "Río Mapocho en Los Almendros",
+      "lat": -33.37067,
+      "lon": -70.45097,
+      "type": "Fluviométrica / Calidad",
+      "latest_flow_m3s": 6.5,
+      "p50_summer_flow_m3s": 6.2,
+      "data_origin": "⚠️ Caudal referencial estimado, NO medido ni descargado de la DGA",
+      "evidence_label": "🟢 Estación Instrumental Pública (DGA)",
+      "location_note": "Coordenadas derivadas de UTM 19S (E 365020, N 6306679) publicada en ficha de la estación",
+      "code_verification": "Código contrastado con fuente secundaria (búsqueda web); confirmar en el BNA oficial antes de uso técnico"
+    },
+    {
+      "code": "05720001-4",
+      "name": "Río Molina antes Junta San Francisco",
+      "lat": -33.3465,
+      "lon": -70.3885,
+      "type": "Fluviométrica",
+      "latest_flow_m3s": 2.8,
+      "p50_summer_flow_m3s": 2.6,
+      "data_origin": "⚠️ Caudal referencial estimado, NO medido ni descargado de la DGA",
+      "evidence_label": "🟢 Estación Instrumental Pública (DGA)",
+      "location_note": "Posición aproximada, sin verificar",
+      "code_verification": "Código contrastado con fuente secundaria (búsqueda web); confirmar en el BNA oficial antes de uso técnico"
+    }
+  ]
+}

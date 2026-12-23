@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "name": "mapocho_river_axis",
+  "metadata": {
+    "river": "Eje Estero San Francisco — Río Mapocho",
+    "base_flow_m3s": 6.5,
+    "mean_velocity_ms": 1.15,
+    "note": "Eje simplificado aguas abajo para simulación 1D de advección-dispersión y tiempo de llegada."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mapocho_main",
+        "name": "Eje San Francisco – Mapocho (48 km)",
+        "receptors": [
+          { "km": 0, "name": "Sector Alto / Estero San Francisco", "type": "origen", "lat": -33.215, "lon": -70.315 },
+          { "km": 16, "name": "Confluencia Corral Quemado", "type": "confluencia", "lat": -33.341, "lon": -70.382 },
+          { "km": 25, "name": "El Arrayán / Bocatoma La Ermita", "type": "riego_apr", "lat": -33.371, "lon": -70.472 },
+          { "km": 37, "name": "Mapocho Urbano (Vitacura / Costanera)", "type": "urbano", "lat": -33.402, "lon": -70.598 },
+          { "km": 48, "name": "Valle Agrícola Poniente (Pudahuel / Maipú)", "type": "riego_agricola", "lat": -33.435, "lon": -70.745 }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.315, -33.215],
+          [-70.335, -33.255],
+          [-70.358, -33.298],
+          [-70.382, -33.341],
+          [-70.425, -33.362],
+          [-70.472, -33.371],
+          [-70.535, -33.386],
+          [-70.598, -33.402],
+          [-70.668, -33.418],
+          [-70.745, -33.435]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Datos generados / de usuarios (no versionar)
+data/citizen_reports.json
+data/raw_dga/
+data/raw_sma/
+data/acolite_out/
+node_modules/
+*.tmp
+.DS_Store

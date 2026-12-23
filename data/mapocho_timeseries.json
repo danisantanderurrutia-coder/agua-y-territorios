@@ -1,0 +1,1730 @@
+{
+  "basin": "Río Mapocho (Estero San Francisco -> Peñaflor · Sentinel-2 L2A PB05.13 offset corregido)",
+  "radiometry": "rho = DN * 0.0001 - 0.1 (ESA Processing Baseline 05.13)",
+  "generated_utc": "2026-12-22T23:57:17.937032+00:00",
+  "dates": [
+    "2026-11-08",
+    "2026-11-13",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-28",
+    "2026-12-03",
+    "2026-12-08",
+    "2026-12-13",
+    "2026-12-18"
+  ],
+  "stations": [
+    {
+      "id": "MAP-1",
+      "tile": "MGRS-19HCD",
+      "name": "Estero San Francisco — Sector Alto",
+      "segment": "Tramo Alto (Aguas abajo Los Bronces · km 0)",
+      "km": 0,
+      "lon": -70.315,
+      "lat": -33.215,
+      "channel_width_m": "6–12 m",
+      "mixed_pixel_risk": "Alto (píxel mixto agua/roca/nieve andina)",
+      "baseline_ndti": 0.123,
+      "valid_passes": 3,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 100.0,
+          "valid": false,
+          "reason": "❄️ Nieve sobre la ventana (100%, SCL 11) — excluida para evitar falsos positivos",
+          "chip_rgb": "/data/chips/ts/map-1_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ❄️ Nieve sobre la ventana (100%, SCL 11) — excluida para evitar falsos positivos"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 100.0,
+          "valid": false,
+          "reason": "❄️ Nieve sobre la ventana (100%, SCL 11) — excluida para evitar falsos positivos",
+          "chip_rgb": "/data/chips/ts/map-1_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ❄️ Nieve sobre la ventana (100%, SCL 11) — excluida para evitar falsos positivos"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-1_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 50.0,
+          "valid": true,
+          "ndti": 0.123,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.68,
+          "clay_ratio": 1.17,
+          "ndci": 0.033,
+          "cdom_ratio": 1.31,
+          "ndwi": -0.1788,
+          "bands": {
+            "B02": 0.1345,
+            "B03": 0.1764,
+            "B04": 0.2259,
+            "B05": 0.2413,
+            "B08": 0.2532,
+            "B11": 0.2243,
+            "B12": 0.1918
+          },
+          "chip_rgb": "/data/chips/ts/map-1_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 43.8,
+          "valid": true,
+          "ndti": 0.0878,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.65,
+          "clay_ratio": 1.08,
+          "ndci": 0.01,
+          "cdom_ratio": 1.38,
+          "ndwi": -0.1355,
+          "bands": {
+            "B02": 0.1447,
+            "B03": 0.2,
+            "B04": 0.2385,
+            "B05": 0.2433,
+            "B08": 0.2627,
+            "B11": 0.2565,
+            "B12": 0.2386
+          },
+          "chip_rgb": "/data/chips/ts/map-1_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": -0.0352,
+          "delta_sigma": -1.76
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 43.8,
+          "valid": true,
+          "ndti": 0.0365,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.2,
+          "clay_ratio": 1.13,
+          "ndci": 0.0214,
+          "cdom_ratio": 1.12,
+          "ndwi": -0.0479,
+          "bands": {
+            "B02": 0.2451,
+            "B03": 0.2744,
+            "B04": 0.2952,
+            "B05": 0.3081,
+            "B08": 0.302,
+            "B11": 0.2168,
+            "B12": 0.1924
+          },
+          "chip_rgb": "/data/chips/ts/map-1_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": -0.0865,
+          "delta_sigma": -4.32
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 81.2,
+          "valid": false,
+          "reason": "❄️ Nieve sobre la ventana (81%, SCL 11) — excluida para evitar falsos positivos",
+          "chip_rgb": "/data/chips/ts/map-1_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ❄️ Nieve sobre la ventana (81%, SCL 11) — excluida para evitar falsos positivos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-2",
+      "tile": "MGRS-19HCD",
+      "name": "Confluencia Corral Quemado",
+      "segment": "Junta San Francisco – Río Molina (km 16)",
+      "km": 16,
+      "lon": -70.382,
+      "lat": -33.341,
+      "channel_width_m": "10–18 m",
+      "mixed_pixel_risk": "Moderado (ensanchamiento en confluencia)",
+      "baseline_ndti": 0.0711,
+      "valid_passes": 4,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0711,
+          "tsm_mg_l": 74.9,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.66,
+          "clay_ratio": 1.25,
+          "ndci": 0.1361,
+          "cdom_ratio": 1.44,
+          "ndwi": -0.3865,
+          "bands": {
+            "B02": 0.057,
+            "B03": 0.0823,
+            "B04": 0.0949,
+            "B05": 0.1248,
+            "B08": 0.186,
+            "B11": 0.1861,
+            "B12": 0.1487
+          },
+          "chip_rgb": "/data/chips/ts/map-2_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0648,
+          "tsm_mg_l": 77.0,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.6,
+          "clay_ratio": 1.23,
+          "ndci": 0.1358,
+          "cdom_ratio": 1.4,
+          "ndwi": -0.4027,
+          "bands": {
+            "B02": 0.0601,
+            "B03": 0.0844,
+            "B04": 0.0961,
+            "B05": 0.1263,
+            "B08": 0.1982,
+            "B11": 0.1902,
+            "B12": 0.1546
+          },
+          "chip_rgb": "/data/chips/ts/map-2_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": -0.0063,
+          "delta_sigma": -0.32
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0722,
+          "tsm_mg_l": 76.5,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.74,
+          "clay_ratio": 1.31,
+          "ndci": 0.1662,
+          "cdom_ratio": 1.5,
+          "ndwi": -0.4156,
+          "bands": {
+            "B02": 0.0551,
+            "B03": 0.0829,
+            "B04": 0.0958,
+            "B05": 0.134,
+            "B08": 0.2008,
+            "B11": 0.1919,
+            "B12": 0.1464
+          },
+          "chip_rgb": "/data/chips/ts/map-2_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.31x)"
+            }
+          ],
+          "delta_ndti": 0.0011,
+          "delta_sigma": 0.06
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0955,
+          "tsm_mg_l": 32.0,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.77,
+          "clay_ratio": 1.52,
+          "ndci": 0.1587,
+          "cdom_ratio": 1.47,
+          "ndwi": -0.4467,
+          "bands": {
+            "B02": 0.0333,
+            "B03": 0.0488,
+            "B04": 0.0591,
+            "B05": 0.0814,
+            "B08": 0.1276,
+            "B11": 0.1186,
+            "B12": 0.0778
+          },
+          "chip_rgb": "/data/chips/ts/map-2_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.52x)"
+            }
+          ],
+          "delta_ndti": 0.0244,
+          "delta_sigma": 1.22
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-3",
+      "tile": "MGRS-19HCD",
+      "name": "La Ermita / Estación DGA Los Almendros",
+      "segment": "Cajón Precordillerano (km 23 · BNA 05722002-3)",
+      "km": 23,
+      "lon": -70.451,
+      "lat": -33.3707,
+      "channel_width_m": "15–25 m",
+      "mixed_pixel_risk": "Moderado",
+      "baseline_ndti": -0.0659,
+      "valid_passes": 4,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.1165,
+          "tsm_mg_l": 16.4,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.59,
+          "clay_ratio": 1.62,
+          "ndci": 0.4705,
+          "cdom_ratio": 2.01,
+          "ndwi": -0.6367,
+          "bands": {
+            "B02": 0.0229,
+            "B03": 0.046,
+            "B04": 0.0364,
+            "B05": 0.1011,
+            "B08": 0.2072,
+            "B11": 0.1189,
+            "B12": 0.0733
+          },
+          "chip_rgb": "/data/chips/ts/map-3_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.62x)"
+            }
+          ],
+          "delta_ndti": -0.0506,
+          "delta_sigma": -0.94
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.0659,
+          "tsm_mg_l": 20.5,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.36,
+          "clay_ratio": 1.53,
+          "ndci": 0.3837,
+          "cdom_ratio": 1.55,
+          "ndwi": -0.6278,
+          "bands": {
+            "B02": 0.0318,
+            "B03": 0.0493,
+            "B04": 0.0432,
+            "B05": 0.097,
+            "B08": 0.2156,
+            "B11": 0.1214,
+            "B12": 0.0791
+          },
+          "chip_rgb": "/data/chips/ts/map-3_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.53x)"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0138,
+          "tsm_mg_l": 28.8,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.65,
+          "clay_ratio": 1.46,
+          "ndci": 0.3198,
+          "cdom_ratio": 1.61,
+          "ndwi": -0.5871,
+          "bands": {
+            "B02": 0.0333,
+            "B03": 0.0536,
+            "B04": 0.0551,
+            "B05": 0.1069,
+            "B08": 0.206,
+            "B11": 0.1274,
+            "B12": 0.087
+          },
+          "chip_rgb": "/data/chips/ts/map-3_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "high",
+              "label": "Anomalía óptica de turbidez (Δ-NDTI +0.080 vs. base)"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.46x)"
+            }
+          ],
+          "delta_ndti": 0.0797,
+          "delta_sigma": 1.49
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.0903,
+          "tsm_mg_l": 26.0,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.46,
+          "clay_ratio": 1.46,
+          "ndci": 0.3713,
+          "cdom_ratio": 1.75,
+          "ndwi": -0.5753,
+          "bands": {
+            "B02": 0.0352,
+            "B03": 0.0616,
+            "B04": 0.0514,
+            "B05": 0.1121,
+            "B08": 0.2285,
+            "B11": 0.1443,
+            "B12": 0.0986
+          },
+          "chip_rgb": "/data/chips/ts/map-3_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.46x)"
+            }
+          ],
+          "delta_ndti": -0.0244,
+          "delta_sigma": -0.45
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-4",
+      "tile": "MGRS-19HCD",
+      "name": "El Arrayán / Puente Ñilhue",
+      "segment": "Piedemonte Oriente (km 26)",
+      "km": 26,
+      "lon": -70.481,
+      "lat": -33.373,
+      "channel_width_m": "18–30 m",
+      "mixed_pixel_risk": "Bajo-Moderado",
+      "baseline_ndti": 0.0128,
+      "valid_passes": 4,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.0044,
+          "tsm_mg_l": 67.5,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.62,
+          "clay_ratio": 1.33,
+          "ndci": 0.2303,
+          "cdom_ratio": 1.64,
+          "ndwi": -0.4936,
+          "bands": {
+            "B02": 0.0557,
+            "B03": 0.0912,
+            "B04": 0.0904,
+            "B05": 0.1445,
+            "B08": 0.269,
+            "B11": 0.2097,
+            "B12": 0.1575
+          },
+          "chip_rgb": "/data/chips/ts/map-4_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.33x)"
+            }
+          ],
+          "delta_ndti": -0.0172,
+          "delta_sigma": -0.86
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0128,
+          "tsm_mg_l": 68.7,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.38,
+          "clay_ratio": 1.23,
+          "ndci": 0.2045,
+          "cdom_ratio": 1.35,
+          "ndwi": -0.4916,
+          "bands": {
+            "B02": 0.066,
+            "B03": 0.0889,
+            "B04": 0.0912,
+            "B05": 0.1381,
+            "B08": 0.2608,
+            "B11": 0.211,
+            "B12": 0.1722
+          },
+          "chip_rgb": "/data/chips/ts/map-4_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0437,
+          "tsm_mg_l": 125.3,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.56,
+          "clay_ratio": 1.35,
+          "ndci": 0.1598,
+          "cdom_ratio": 1.43,
+          "ndwi": -0.4189,
+          "bands": {
+            "B02": 0.0745,
+            "B03": 0.1062,
+            "B04": 0.1159,
+            "B05": 0.16,
+            "B08": 0.2593,
+            "B11": 0.2278,
+            "B12": 0.1686
+          },
+          "chip_rgb": "/data/chips/ts/map-4_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Aumento moderado de turbidez óptica (Δ-NDTI +0.031)"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.35x)"
+            }
+          ],
+          "delta_ndti": 0.0309,
+          "delta_sigma": 1.55
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0021,
+          "tsm_mg_l": 147.7,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.54,
+          "clay_ratio": 1.29,
+          "ndci": 0.1762,
+          "cdom_ratio": 1.53,
+          "ndwi": -0.4025,
+          "bands": {
+            "B02": 0.0793,
+            "B03": 0.1215,
+            "B04": 0.122,
+            "B05": 0.1742,
+            "B08": 0.2852,
+            "B11": 0.2529,
+            "B12": 0.196
+          },
+          "chip_rgb": "/data/chips/ts/map-4_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": -0.0107,
+          "delta_sigma": -0.54
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-5",
+      "tile": "MGRS-19HCD",
+      "name": "Vitacura / Parque Bicentenario",
+      "segment": "Mapocho Urbano Alto (km 37)",
+      "km": 37,
+      "lon": -70.598,
+      "lat": -33.402,
+      "channel_width_m": "25–40 m",
+      "mixed_pixel_risk": "Bajo (cauce canalizado abierto)",
+      "baseline_ndti": 0.0464,
+      "valid_passes": 3,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.055,
+          "tsm_mg_l": 119.8,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.27,
+          "clay_ratio": 1.17,
+          "ndci": 0.0704,
+          "cdom_ratio": 1.14,
+          "ndwi": -0.3406,
+          "bands": {
+            "B02": 0.09,
+            "B03": 0.1023,
+            "B04": 0.1142,
+            "B05": 0.1315,
+            "B08": 0.208,
+            "B11": 0.1773,
+            "B12": 0.1517
+          },
+          "chip_rgb": "/data/chips/ts/map-5_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": 0.0086,
+          "delta_sigma": 0.43
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0464,
+          "tsm_mg_l": 138.2,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.32,
+          "clay_ratio": 1.19,
+          "ndci": 0.0898,
+          "cdom_ratio": 1.2,
+          "ndwi": -0.2848,
+          "bands": {
+            "B02": 0.0908,
+            "B03": 0.109,
+            "B04": 0.1196,
+            "B05": 0.1432,
+            "B08": 0.1958,
+            "B11": 0.1837,
+            "B12": 0.1545
+          },
+          "chip_rgb": "/data/chips/ts/map-5_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.038,
+          "tsm_mg_l": 126.2,
+          "tsm_saturated": false,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.33,
+          "clay_ratio": 1.17,
+          "ndci": 0.1679,
+          "cdom_ratio": 1.23,
+          "ndwi": -0.2905,
+          "bands": {
+            "B02": 0.0875,
+            "B03": 0.1077,
+            "B04": 0.1162,
+            "B05": 0.1631,
+            "B08": 0.1959,
+            "B11": 0.1941,
+            "B12": 0.1655
+          },
+          "chip_rgb": "/data/chips/ts/map-5_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "ok",
+              "label": "Sin anomalía óptica destacada respecto a línea base"
+            }
+          ],
+          "delta_ndti": -0.0084,
+          "delta_sigma": -0.42
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-6",
+      "tile": "MGRS-19HCD",
+      "name": "Mapocho Centro / Parque de los Reyes",
+      "segment": "Mapocho Urbano Medio (km 45)",
+      "km": 45,
+      "lon": -70.668,
+      "lat": -33.428,
+      "channel_width_m": "30–45 m",
+      "mixed_pixel_risk": "Bajo",
+      "baseline_ndti": -0.0086,
+      "valid_passes": 3,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.1048,
+          "tsm_mg_l": 27.5,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 2.05,
+          "clay_ratio": 1.66,
+          "ndci": 0.452,
+          "cdom_ratio": 2.53,
+          "ndwi": -0.6879,
+          "bands": {
+            "B02": 0.026,
+            "B03": 0.0659,
+            "B04": 0.0534,
+            "B05": 0.1415,
+            "B08": 0.3564,
+            "B11": 0.1835,
+            "B12": 0.1108
+          },
+          "chip_rgb": "/data/chips/ts/map-6_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Firma ocre / óxidos férricos elevada (B04/B02 = 2.05x)"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.66x)"
+            }
+          ],
+          "delta_ndti": -0.0962,
+          "delta_sigma": -1.04
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": -0.0086,
+          "tsm_mg_l": 46.7,
+          "tsm_saturated": false,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.81,
+          "clay_ratio": 1.54,
+          "ndci": 0.3363,
+          "cdom_ratio": 1.84,
+          "ndwi": -0.6151,
+          "bands": {
+            "B02": 0.0412,
+            "B03": 0.0759,
+            "B04": 0.0746,
+            "B05": 0.1502,
+            "B08": 0.3185,
+            "B11": 0.1978,
+            "B12": 0.1281
+          },
+          "chip_rgb": "/data/chips/ts/map-6_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.54x)"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1203,
+          "tsm_mg_l": 115.3,
+          "tsm_saturated": false,
+          "fui": 16,
+          "fui_hex": "#a8a965",
+          "ferric_iron_ratio": 2.61,
+          "clay_ratio": 1.53,
+          "ndci": 0.1915,
+          "cdom_ratio": 2.05,
+          "ndwi": -0.5663,
+          "bands": {
+            "B02": 0.0431,
+            "B03": 0.0885,
+            "B04": 0.1127,
+            "B05": 0.1661,
+            "B08": 0.3196,
+            "B11": 0.2233,
+            "B12": 0.1462
+          },
+          "chip_rgb": "/data/chips/ts/map-6_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "high",
+              "label": "Anomalía óptica de turbidez (Δ-NDTI +0.129 vs. base)"
+            },
+            {
+              "level": "warn",
+              "label": "Firma ocre / óxidos férricos elevada (B04/B02 = 2.61x)"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.53x)"
+            }
+          ],
+          "delta_ndti": 0.1289,
+          "delta_sigma": 1.4
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-7",
+      "tile": "MGRS-19HCD",
+      "name": "Pudahuel / Maipú Poniente",
+      "segment": "Valle Agrícola Poniente (km 56)",
+      "km": 56,
+      "lon": -70.775,
+      "lat": -33.448,
+      "channel_width_m": "35–60 m",
+      "mixed_pixel_risk": "Bajo (riego agrícola)",
+      "baseline_ndti": 0.1116,
+      "valid_passes": 4,
+      "observations": [
+        {
+          "date": "2026-11-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261108_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1135,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.6,
+          "clay_ratio": 1.18,
+          "ndci": 0.0644,
+          "cdom_ratio": 1.27,
+          "ndwi": -0.2312,
+          "bands": {
+            "B02": 0.1262,
+            "B03": 0.1609,
+            "B04": 0.2021,
+            "B05": 0.2299,
+            "B08": 0.2577,
+            "B11": 0.2732,
+            "B12": 0.2311
+          },
+          "chip_rgb": "/data/chips/ts/map-7_2026-11-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-11-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": 0.0019,
+          "delta_sigma": 0.08
+        },
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261113_0_L2A",
+          "scene_cloud_pct": 1.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1097,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.53,
+          "clay_ratio": 1.12,
+          "ndci": 0.0529,
+          "cdom_ratio": 1.22,
+          "ndwi": -0.2375,
+          "bands": {
+            "B02": 0.1233,
+            "B03": 0.1509,
+            "B04": 0.1881,
+            "B05": 0.2091,
+            "B08": 0.2449,
+            "B11": 0.2464,
+            "B12": 0.2192
+          },
+          "chip_rgb": "/data/chips/ts/map-7_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": -0.0019,
+          "delta_sigma": -0.08
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261120_1_L2A",
+          "scene_cloud_pct": 80.2,
+          "local_cloud_pct": 25.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.0649,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 14,
+          "fui_hex": "#aab86d",
+          "ferric_iron_ratio": 1.27,
+          "clay_ratio": 1.11,
+          "ndci": 0.048,
+          "cdom_ratio": 1.12,
+          "ndwi": -0.1947,
+          "bands": {
+            "B02": 0.1835,
+            "B03": 0.2054,
+            "B04": 0.2339,
+            "B05": 0.2575,
+            "B08": 0.3047,
+            "B11": 0.3061,
+            "B12": 0.2768
+          },
+          "chip_rgb": "/data/chips/ts/map-7_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": -0.0467,
+          "delta_sigma": -2.06
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261128_0_L2A",
+          "scene_cloud_pct": 0.6,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1243,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.61,
+          "clay_ratio": 1.14,
+          "ndci": 0.0555,
+          "cdom_ratio": 1.25,
+          "ndwi": -0.2105,
+          "bands": {
+            "B02": 0.1278,
+            "B03": 0.1603,
+            "B04": 0.2058,
+            "B05": 0.23,
+            "B08": 0.2458,
+            "B11": 0.2625,
+            "B12": 0.2307
+          },
+          "chip_rgb": "/data/chips/ts/map-7_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": 0.0127,
+          "delta_sigma": 0.56
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261203_0_L2A",
+          "scene_cloud_pct": 31.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261208_0_L2A",
+          "scene_cloud_pct": 81.0,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261213_0_L2A",
+          "scene_cloud_pct": 71.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP-8",
+      "tile": "MGRS-19HCC",
+      "name": "Padre Hurtado / Peñaflor",
+      "segment": "Valle Agrícola Bajo — Hacia Río Maipo (km 72)",
+      "km": 72,
+      "lon": -70.858,
+      "lat": -33.588,
+      "channel_width_m": "40–70 m",
+      "mixed_pixel_risk": "Bajo (tramo ancho · grilla 19HCC)",
+      "baseline_ndti": 0.138,
+      "valid_passes": 3,
+      "observations": [
+        {
+          "date": "2026-11-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCC_20261113_0_L2A",
+          "scene_cloud_pct": 0.0,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1312,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.72,
+          "clay_ratio": 1.24,
+          "ndci": 0.0942,
+          "cdom_ratio": 1.32,
+          "ndwi": -0.3794,
+          "bands": {
+            "B02": 0.0895,
+            "B03": 0.1185,
+            "B04": 0.1543,
+            "B05": 0.1864,
+            "B08": 0.2634,
+            "B11": 0.2864,
+            "B12": 0.231
+          },
+          "chip_rgb": "/data/chips/ts/map-8_2026-11-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-11-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            }
+          ],
+          "delta_ndti": -0.0068,
+          "delta_sigma": -0.34
+        },
+        {
+          "date": "2026-11-20",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCC_20261120_1_L2A",
+          "scene_cloud_pct": 28.2,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.138,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 15,
+          "fui_hex": "#adb55f",
+          "ferric_iron_ratio": 1.77,
+          "clay_ratio": 1.31,
+          "ndci": 0.0466,
+          "cdom_ratio": 1.34,
+          "ndwi": -0.3349,
+          "bands": {
+            "B02": 0.1069,
+            "B03": 0.1434,
+            "B04": 0.1893,
+            "B05": 0.2078,
+            "B08": 0.2878,
+            "B11": 0.3294,
+            "B12": 0.2513
+          },
+          "chip_rgb": "/data/chips/ts/map-8_2026-11-20_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.31x)"
+            }
+          ],
+          "delta_ndti": 0.0,
+          "delta_sigma": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCC_20261123_0_L2A",
+          "scene_cloud_pct": 79.4,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-28",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCC_20261128_0_L2A",
+          "scene_cloud_pct": 7.4,
+          "local_cloud_pct": 0.0,
+          "snow_nearby_pct": 0.0,
+          "valid": true,
+          "ndti": 0.1556,
+          "tsm_mg_l": null,
+          "tsm_saturated": true,
+          "fui": 16,
+          "fui_hex": "#a8a965",
+          "ferric_iron_ratio": 1.86,
+          "clay_ratio": 1.33,
+          "ndci": 0.0472,
+          "cdom_ratio": 1.36,
+          "ndwi": -0.3347,
+          "bands": {
+            "B02": 0.0984,
+            "B03": 0.1335,
+            "B04": 0.1827,
+            "B05": 0.2008,
+            "B08": 0.2678,
+            "B11": 0.3254,
+            "B12": 0.2446
+          },
+          "chip_rgb": "/data/chips/ts/map-8_2026-11-28_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-11-28_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚠️ Reflectancia B04 alta (ρ≥0.145): posible mezcla con ribera/lecho — TSM no cuantificable"
+            },
+            {
+              "level": "warn",
+              "label": "Firma ocre / óxidos férricos elevada (B04/B02 = 1.86x)"
+            },
+            {
+              "level": "warn",
+              "label": "Señal mineral/arcillas en cauce o ribera (B11/B12 = 1.33x)"
+            }
+          ],
+          "delta_ndti": 0.0176,
+          "delta_sigma": 0.88
+        },
+        {
+          "date": "2026-12-03",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCC_20261203_0_L2A",
+          "scene_cloud_pct": 33.3,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-12-03_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-12-03_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCC_20261208_0_L2A",
+          "scene_cloud_pct": 82.5,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-12-08_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCC_20261213_0_L2A",
+          "scene_cloud_pct": 82.2,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-12-13_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCC_20261218_0_L2A",
+          "scene_cloud_pct": 61.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-12-18_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

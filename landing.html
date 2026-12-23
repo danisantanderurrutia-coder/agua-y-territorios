@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agua y Territorios — Observatorio Abierto de Ciencia Ciudadana</title>
+  <link rel="icon" type="image/png" href="/ui/logo-agua.png?v=2" />
+  <style>
+    :root {
+      --bg: #0b1117;
+      --surface: #121c27;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --green: #22c55e;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 42px; height: 42px; border-radius: 9px; background: #fff; border: 1px solid var(--border); }
+    .brand strong { font-size: 16px; display: block; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .btn-primary { background: var(--accent-strong); color: #fff; border: 1px solid rgba(56,189,248,0.45); }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: rgba(148,163,184,0.5); }
+
+    main { max-width: 1080px; width: 100%; margin: 0 auto; padding: 48px 24px 64px; flex: 1; }
+    .hero { max-width: 780px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600; color: #bae6fd;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3);
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .lead { font-size: 16px; color: #cbd5e1; margin-bottom: 28px; max-width: 680px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 42px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h2 { font-size: 16px; color: #e0f2fe; }
+    .card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .card a { align-self: flex-start; margin-top: 4px; }
+
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .preview-card img { width: 100%; border-radius: 6px; display: block; border: 1px solid rgba(148,163,184,0.18); }
+    .preview-card figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    .epist-banner {
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 10px; padding: 16px 18px; font-size: 13px; color: #fde68a;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 20px 24px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/landing">
+      <img src="/ui/logo-agua.png?v=2" alt="Agua y Territorios" />
+      <div>
+        <strong>Agua y Territorios</strong>
+        <span>Ciencia Ciudadana Abierta · Chile</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a class="btn btn-secondary" href="/?view=ciencia">📄 Paper y Manual</a>
+      <a class="btn btn-secondary" href="/?view=prensa">📰 Prensa</a>
+      <a class="btn btn-primary" href="/">🛰️ Abrir Visor</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Observatorio Abierto · Datos Satelitales + Terreno</span>
+      <h1>Monitoreo satelital y ciudadano de ríos, esteros y humedales</h1>
+      <p class="lead">
+        Herramienta gratuita de ciencia abierta para observar cambios ópticos de turbidez y color en cuerpos de agua (Sentinel-2 L2A), cruzar datos públicos (DGA / SMA), estimar impactos agrícolas y modelar humedales de depuración — declarando siempre los límites entre señal óptica y química de laboratorio.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">🛰️ Entrar al Visor Satelital</a>
+        <a class="btn btn-secondary" href="/?view=ciencia">📄 Leer Documentación y Paper IMRaD</a>
+        <a class="btn btn-secondary" href="/?view=prensa">📰 Hemeroteca Caso Los Bronces (13)</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Accesos por perfil">
+      <article class="card">
+        <h2>🛰️ Visor y Lente Temporal</h2>
+        <p>Explora 51 cauces reales de la Región Metropolitana, 8 estaciones mapeadas del Río Mapocho, polígonos de reservorios y la evolución del cuerpo de agua mes a mes con 7 bandas Sentinel-2.</p>
+        <a class="btn btn-secondary" href="/">Abrir Mapa →</a>
+      </article>
+
+      <article class="card">
+        <h2>📄 Paper IMRaD + Manual Visual</h2>
+        <p>Lee la metodología completa sin entrar al mapa: guía en lenguaje simple, mini-glosario, ecuaciones en LaTeX (NDTI, TSM Nechad, Forel-Ule, NCh 1333, NbS) y capturas explicadas paso a paso.</p>
+        <a class="btn btn-secondary" href="/?view=ciencia">Leer Documentación →</a>
+      </article>
+
+      <article class="card">
+        <h2>🧪 Simulador, Costos y Regeneración</h2>
+        <p>Simula 6 tipos de vertido en ríos, revisa el semáforo de riego NCh 1333, curvas geoquímicas PHREEQC, rangos de impacto agrícola y el ahorro evitado mediante humedales construidos de depuración.</p>
+        <a class="btn btn-secondary" href="/?view=simulador">Abrir Simulador →</a>
+      </article>
+    </section>
+
+    <section class="preview-grid" aria-label="Capturas reales de la plataforma">
+      <figure class="preview-card">
+        <img src="/data/docs/fig2_lente_temporal_corregido.png" alt="Observatorio Flotante en Corral Quemado" />
+        <figcaption><strong>Observatorio Flotante (Corral Quemado, 2026-12-03):</strong> contraste directo entre chip Sentinel-2, cuerpo de agua proxy y firma espectral de 7 bandas.</figcaption>
+      </figure>
+      <figure class="preview-card">
+        <img src="/data/docs/fig3_simulador_phreeqc_nbs.png" alt="Simulador de vertidos y humedal de depuración" />
+        <figcaption><strong>Simulador + Humedales NbS:</strong> evaluación de impacto agrícola y remoción estimada por cinética k–C* sobre el eje del Río Mapocho.</figcaption>
+      </figure>
+    </section>
+
+    <div class="epist-banner">
+      <strong>Principio de Honestidad Epistemológica:</strong> Un satélite óptico detecta anomalías de turbidez, color superficial y firmas mineralógicas proxy — <em>no mide metales pesados disueltos incoloros, pH ni coliformes fecales</em>. Por eso la plataforma separa estrictamente observación satelital, datos instrumentales DGA/SMA, reportes ciudadanos y simulaciones.
+    </div>
+  </main>
+
+  <footer>
+    Creado por <strong>Daniel Santander</strong> · Proyecto abierto de Ciencia Ciudadana · Puerto local <code>:7782</code>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,339 @@
+{
+  "type": "FeatureCollection",
+  "name": "mapocho_virtual_stations",
+  "metadata": {
+    "basin": "Cuenca del Río Mapocho (8 estaciones · Sentinel-2 L2A PB05.13 offset -0.1)",
+    "generated_utc": "2026-12-22T23:57:17.943359+00:00",
+    "epistemology": "Reflectancia real corregida por offset ESA PB05.13. Proxies ópticos no sustituyen laboratorio."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-1",
+        "name": "Estero San Francisco — Sector Alto",
+        "segment": "Tramo Alto (Aguas abajo Los Bronces · km 0)",
+        "km": 0,
+        "channel_width_m": "6–12 m",
+        "mixed_pixel_risk": "Alto (píxel mixto agua/roca/nieve andina)",
+        "has_timeseries": true,
+        "valid_passes": 3,
+        "baseline_ndti": 0.123,
+        "latest_ndti": 0.0365,
+        "delta_ndti": -0.0865,
+        "delta_sigma": -4.32,
+        "tsm_mg_l": null,
+        "tsm_saturated": true,
+        "forel_ule_est": 14,
+        "fui_hex": "#aab86d",
+        "ferric_iron_ratio": 1.2,
+        "clay_ratio": 1.13,
+        "ndci": 0.0214,
+        "cdom_ratio": 1.12,
+        "post_date": "2026-12-08",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 1,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-12-08 · 3 pasadas válidas)",
+        "chips": {
+          "pre_date": "2026-11-28",
+          "post_date": "2026-12-08",
+          "rgb_pre": "/data/chips/ts/map-1_2026-11-28_s2_rgb.png",
+          "rgb_post": "/data/chips/ts/map-1_2026-12-08_s2_rgb.png",
+          "ndti_pre": "/data/chips/ts/map-1_2026-11-28_s2_ndti.png",
+          "ndti_post": "/data/chips/ts/map-1_2026-12-08_s2_ndti.png"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.315,
+          -33.215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-2",
+        "name": "Confluencia Corral Quemado",
+        "segment": "Junta San Francisco – Río Molina (km 16)",
+        "km": 16,
+        "channel_width_m": "10–18 m",
+        "mixed_pixel_risk": "Moderado (ensanchamiento en confluencia)",
+        "has_timeseries": true,
+        "valid_passes": 4,
+        "baseline_ndti": 0.0711,
+        "latest_ndti": 0.0955,
+        "delta_ndti": 0.0244,
+        "delta_sigma": 1.22,
+        "tsm_mg_l": 32.0,
+        "tsm_saturated": false,
+        "forel_ule_est": 15,
+        "fui_hex": "#adb55f",
+        "ferric_iron_ratio": 1.77,
+        "clay_ratio": 1.52,
+        "ndci": 0.1587,
+        "cdom_ratio": 1.47,
+        "post_date": "2026-12-03",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-12-03 · 4 pasadas válidas)",
+        "chips": {
+          "pre_date": "2026-11-28",
+          "post_date": "2026-12-03",
+          "rgb_pre": "/data/chips/ts/map-2_2026-11-28_s2_rgb.png",
+          "rgb_post": "/data/chips/ts/map-2_2026-12-03_s2_rgb.png",
+          "ndti_pre": "/data/chips/ts/map-2_2026-11-28_s2_ndti.png",
+          "ndti_post": "/data/chips/ts/map-2_2026-12-03_s2_ndti.png"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.382,
+          -33.341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-3",
+        "name": "La Ermita / Estación DGA Los Almendros",
+        "segment": "Cajón Precordillerano (km 23 · BNA 05722002-3)",
+        "km": 23,
+        "channel_width_m": "15–25 m",
+        "mixed_pixel_risk": "Moderado",
+        "has_timeseries": true,
+        "valid_passes": 4,
+        "baseline_ndti": -0.0659,
+        "latest_ndti": -0.0903,
+        "delta_ndti": -0.0244,
+        "delta_sigma": -0.45,
+        "tsm_mg_l": 26.0,
+        "tsm_saturated": false,
+        "forel_ule_est": 14,
+        "fui_hex": "#aab86d",
+        "ferric_iron_ratio": 1.46,
+        "clay_ratio": 1.46,
+        "ndci": 0.3713,
+        "cdom_ratio": 1.75,
+        "post_date": "2026-12-03",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-12-03 · 4 pasadas válidas)",
+        "chips": {
+          "pre_date": "2026-11-28",
+          "post_date": "2026-12-03",
+          "rgb_pre": "/data/chips/ts/map-3_2026-11-28_s2_rgb.png",
+          "rgb_post": "/data/chips/ts/map-3_2026-12-03_s2_rgb.png",
+          "ndti_pre": "/data/chips/ts/map-3_2026-11-28_s2_ndti.png",
+          "ndti_post": "/data/chips/ts/map-3_2026-12-03_s2_ndti.png"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.451,
+          -33.3707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-4",
+        "name": "El Arrayán / Puente Ñilhue",
+        "segment": "Piedemonte Oriente (km 26)",
+        "km": 26,
+        "channel_width_m": "18–30 m",
+        "mixed_pixel_risk": "Bajo-Moderado",
+        "has_timeseries": true,
+        "valid_passes": 4,
+        "baseline_ndti": 0.0128,
+        "latest_ndti": 0.0021,
+        "delta_ndti": -0.0107,
+        "delta_sigma": -0.54,
+        "tsm_mg_l": 147.7,
+        "tsm_saturated": false,
+        "forel_ule_est": 14,
+        "fui_hex": "#aab86d",
+        "ferric_iron_ratio": 1.54,
+        "clay_ratio": 1.29,
+        "ndci": 0.1762,
+        "cdom_ratio": 1.53,
+        "post_date": "2026-12-03",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-12-03 · 4 pasadas válidas)",
+        "chips": {
+          "pre_date": "2026-11-28",
+          "post_date": "2026-12-03",
+          "rgb_pre": "/data/chips/ts/map-4_2026-11-28_s2_rgb.png",
+          "rgb_post": "/data/chips/ts/map-4_2026-12-03_s2_rgb.png",
+          "ndti_pre": "/data/chips/ts/map-4_2026-11-28_s2_ndti.png",
+          "ndti_post": "/data/chips/ts/map-4_2026-12-03_s2_ndti.png"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.481,
+          -33.373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-5",
+        "name": "Vitacura / Parque Bicentenario",
+        "segment": "Mapocho Urbano Alto (km 37)",
+        "km": 37,
+        "channel_width_m": "25–40 m",
+        "mixed_pixel_risk": "Bajo (cauce canalizado abierto)",
+        "has_timeseries": true,
+        "valid_passes": 3,
+        "baseline_ndti": 0.0464,
+        "latest_ndti": 0.038,
+        "delta_ndti": -0.0084,
+        "delta_sigma": -0.42,
+        "tsm_mg_l": 126.2,
+        "tsm_saturated": false,
+        "forel_ule_est": 14,
+        "fui_hex": "#aab86d",
+        "ferric_iron_ratio": 1.33,
+        "clay_ratio": 1.17,
+        "ndci": 0.1679,
+        "cdom_ratio": 1.23,
+        "post_date": "2026-11-28",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-11-28 · 3 pasadas válidas)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.598,
+          -33.402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-6",
+        "name": "Mapocho Centro / Parque de los Reyes",
+        "segment": "Mapocho Urbano Medio (km 45)",
+        "km": 45,
+        "channel_width_m": "30–45 m",
+        "mixed_pixel_risk": "Bajo",
+        "has_timeseries": true,
+        "valid_passes": 3,
+        "baseline_ndti": -0.0086,
+        "latest_ndti": 0.1203,
+        "delta_ndti": 0.1289,
+        "delta_sigma": 1.4,
+        "tsm_mg_l": 115.3,
+        "tsm_saturated": false,
+        "forel_ule_est": 16,
+        "fui_hex": "#a8a965",
+        "ferric_iron_ratio": 2.61,
+        "clay_ratio": 1.53,
+        "ndci": 0.1915,
+        "cdom_ratio": 2.05,
+        "post_date": "2026-11-28",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "anomalia_optica",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-11-28 · 3 pasadas válidas)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.668,
+          -33.428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-7",
+        "name": "Pudahuel / Maipú Poniente",
+        "segment": "Valle Agrícola Poniente (km 56)",
+        "km": 56,
+        "channel_width_m": "35–60 m",
+        "mixed_pixel_risk": "Bajo (riego agrícola)",
+        "has_timeseries": true,
+        "valid_passes": 4,
+        "baseline_ndti": 0.1116,
+        "latest_ndti": 0.1243,
+        "delta_ndti": 0.0127,
+        "delta_sigma": 0.56,
+        "tsm_mg_l": null,
+        "tsm_saturated": true,
+        "forel_ule_est": 15,
+        "fui_hex": "#adb55f",
+        "ferric_iron_ratio": 1.61,
+        "clay_ratio": 1.14,
+        "ndci": 0.0555,
+        "cdom_ratio": 1.25,
+        "post_date": "2026-11-28",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 4,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-11-28 · 4 pasadas válidas)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.775,
+          -33.448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "MAP-8",
+        "name": "Padre Hurtado / Peñaflor",
+        "segment": "Valle Agrícola Bajo — Hacia Río Maipo (km 72)",
+        "km": 72,
+        "channel_width_m": "40–70 m",
+        "mixed_pixel_risk": "Bajo (tramo ancho · grilla 19HCC)",
+        "has_timeseries": true,
+        "valid_passes": 3,
+        "baseline_ndti": 0.138,
+        "latest_ndti": 0.1556,
+        "delta_ndti": 0.0176,
+        "delta_sigma": 0.88,
+        "tsm_mg_l": null,
+        "tsm_saturated": true,
+        "forel_ule_est": 16,
+        "fui_hex": "#a8a965",
+        "ferric_iron_ratio": 1.86,
+        "clay_ratio": 1.33,
+        "ndci": 0.0472,
+        "cdom_ratio": 1.36,
+        "post_date": "2026-11-28",
+        "post_sensor": "Sentinel-2 L2A (10m)",
+        "pre_count": 3,
+        "status": "normal",
+        "epistemology_badge": "🛰️ Sentinel-2 L2A (10m) (2026-11-28 · 3 pasadas válidas)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.858,
+          -33.588
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agua-y-territorios",
+  "version": "0.1.0",
+  "description": "Agua y Territorios \u2014 Observatorio Abierto de Ciencia Ciudadana y Monitoreo Satelital de Cuerpos de Agua (:7782)",
+  "main": "server.cjs",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "poc:mapocho": "python3 scripts/poc_mapocho_stac.py",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

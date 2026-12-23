@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "name": "aconcagua_virtual_stations",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ACO-1",
+        "name": "Río Blanco / Saladillo (Cordillera)",
+        "segment": "Tramo Alto (Minería y deshielo)",
+        "channel_width_m": "10–18 m",
+        "mixed_pixel_risk": "Moderado-Alto (cajón cordillerano)",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.312,
+          -32.909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ACO-2",
+        "name": "Río Aconcagua en San Felipe / Los Andes",
+        "segment": "Valle Medio (Riego frutícola intensivo)",
+        "channel_width_m": "25–45 m",
+        "mixed_pixel_risk": "Bajo (cauce ancho)",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.725,
+          -32.761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ACO-3",
+        "name": "Quillota / La Calera (Valle Bajo)",
+        "segment": "Valle Bajo (Paltos y hortalizas)",
+        "channel_width_m": "30–55 m",
+        "mixed_pixel_risk": "Bajo",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.248,
+          -32.878
+        ]
+      }
+    }
+  ]
+}

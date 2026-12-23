@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "name": "cruces_virtual_stations",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CRU-1",
+        "name": "Río Cruces — Sector San José de la Mariquina",
+        "segment": "Tramo Superior (Afluente principal)",
+        "channel_width_m": "35–60 m",
+        "mixed_pixel_risk": "Bajo (píxeles puros de agua)",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.095,
+          -39.535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CRU-2",
+        "name": "Santuario de la Naturaleza Carlos Anwandter",
+        "segment": "Humedal Ramsar (Cuerpo de agua abierto)",
+        "channel_width_m": "> 300 m",
+        "mixed_pixel_risk": "Muy Bajo (ideal para NDCI clorofila y TSM)",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.178,
+          -39.675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "CRU-3",
+        "name": "Río Cruces — Desembocadura Valdivia",
+        "segment": "Estuario / Confluencia Calle-Calle",
+        "channel_width_m": "> 400 m",
+        "mixed_pixel_risk": "Muy Bajo",
+        "status": "sin_dato",
+        "epistemology_badge": "⚪ Sin observación satelital válida (nubes, sombra o píxel mixto)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.255,
+          -39.805
+        ]
+      }
+    }
+  ]
+}

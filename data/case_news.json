@@ -1,0 +1,111 @@
+{
+  "case_id": "mapocho-los-bronces-2026",
+  "case_name": "Crisis Río Mapocho — Zona Los Bronces (Dic 2026)",
+  "disclaimer": "Recopilación de cobertura periodística, opinión académica y reportes públicos vinculados al caso. Cada enlace refleja exclusivamente la línea editorial de su medio de origen. Las fechas se muestran solo cuando figuran en la URL; los titulares se transcribieron tal como fueron entregados y los enlaces con 403 no pudieron verificarse automáticamente (bloqueo anti-bot del sitio).",
+  "articles": [
+    {
+      "source": "The Guardian",
+      "category": "Internacional",
+      "date": "2026-12-21",
+      "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+      "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "Financial Times",
+      "category": "Internacional",
+      "date": null,
+      "title": "Anglo American shuts Chilean copper mine as pollution crisis deepens",
+      "url": "https://www.ft.com/content/621d9e30-1398-4878-bb28-896f7359279a?syn-25a6b1a6=1",
+      "link_check": "sin_verificar_bloqueo_antibot_403"
+    },
+    {
+      "source": "France 24",
+      "category": "Internacional",
+      "date": "2026-12-21",
+      "title": "Chile leader urges 'exemplary sanctions' over copper mine spill",
+      "url": "https://www.france24.com/en/live-news/20261221-chile-leader-urges-exemplary-sanctions-over-copper-mine-spill",
+      "link_check": "sin_verificar_bloqueo_antibot_403"
+    },
+    {
+      "source": "El Mostrador",
+      "category": "Nacional",
+      "date": "2026-12-21",
+      "title": "Quiroz lamenta paralización de Los Bronces por crisis del Mapocho: “No es una buena noticia”",
+      "url": "https://www.elmostrador.cl/noticias/pais/2026/12/21/quiroz-lamenta-paralizacion-de-los-bronces-por-crisis-del-mapocho-no-es-una-buena-noticia/",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "Diario Financiero",
+      "category": "Nacional",
+      "date": null,
+      "title": "Insólito: ejecutivo de Anglo American deja plantado al ministro de Minería en medio de emergencia en Los Bronces y crece la molestia del gobierno con la empresa",
+      "url": "https://www.df.cl/empresas/medio-ambiente/ejecutivo-de-anglo-american-deja-plantado-a-ministro-de-mineria-en-medio-de",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "Tele 13",
+      "category": "Nacional",
+      "date": "2026-12-21",
+      "title": "Insólito momento: ministros no respondieron durante vocería por qué aún sigue derrame de Anglo American",
+      "url": "https://www.t13.cl/noticia/politica/insolito-momento-ministros-no-respondieron-voceria-por-aun-sigue-derrame-21-12-2026",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "The Clinic",
+      "category": "Nacional",
+      "date": "2026-12-21",
+      "title": "El día en que la ministra Toledo cuestionó al Servicio de Evaluación Ambiental (SEA) de Boric por una resolución en contra de Anglo American",
+      "url": "https://www.theclinic.cl/2026/12/21/el-dia-en-que-la-ministra-toledo-cuestiono-al-servicio-de-evaluacion-ambiental-sea-de-boric-por-una-resolucion-en-contra-de-anglo-american/",
+      "link_check": "sin_verificar_bloqueo_antibot_403"
+    },
+    {
+      "source": "El Ciudadano",
+      "category": "Denuncia / Opinión",
+      "date": "2026-12-20",
+      "title": "Anglo American debe responder: responsabilidad penal de sus ejecutivos y cierre permanente de Los Bronces",
+      "url": "https://www.elciudadano.com/portada/anglo-american-debe-responder-responsabilidad-penal-de-sus-ejecutivos-y-cierre-permanente-de-los-bronces/12/20/",
+      "link_check": "sin_verificar_bloqueo_antibot_403"
+    },
+    {
+      "source": "El Desconcierto",
+      "category": "Investigación",
+      "date": null,
+      "title": "La defensa de la ministra Toledo a Anglo American por un rechazo del SEA en 2022 y sus críticas al royalty minero de Boric",
+      "url": "https://eldesconcierto.cl/medio-ambiente/la-defensa-la-ministra-toledo-anglo-american-un-rechazo-del-sea-2022-y-sus-criticas-al-royalty-minero-boric-n5465111",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "Contrapoder Chile",
+      "category": "Investigación",
+      "date": null,
+      "title": "Anglo American financió a organización ligada a ministra del Medio Ambiente, Francisca Toledo",
+      "url": "https://contrapoderchile.cl/anglo-american-financio-a-organizacion-ligada-a-ministra-del-medio-ambiente-francisca-toledo/",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "Universidad de Chile — Escuela de Salud Pública",
+      "category": "Opinión / Academia",
+      "date": null,
+      "title": "Columna de opinión: ¿Chao guías ambientales?",
+      "url": "https://saludpublica.uchile.cl/noticias/248742/columna-de-opinion-chao-guias-ambientales",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "El Desconcierto",
+      "category": "Contexto",
+      "date": null,
+      "title": "Desde ¡Chao guías ambientales! hasta los 43 decretos: las frases del gobierno de Kast contra la naturaleza",
+      "url": "https://eldesconcierto.cl/actualidad/desde-chao-guias-ambientales-los-43-decretos-las-frases-del-gobierno-kast-contra-la-naturaleza-n5465081",
+      "link_check": "ok_200"
+    },
+    {
+      "source": "El Desconcierto",
+      "category": "Investigación",
+      "date": null,
+      "title": "Anglo American y sus vínculos con gobierno de Kast: los antecedentes que involucran al presidente y ministros",
+      "url": "https://eldesconcierto.cl/actualidad/anglo-american-y-sus-vinculos-gobierno-kast-los-antecedentes-que-involucran-al-presidente-y-ministros-n5465110",
+      "link_check": "ok_200"
+    }
+  ]
+}

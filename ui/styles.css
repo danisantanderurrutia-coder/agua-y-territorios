@@ -1,0 +1,908 @@
+:root {
+  --bg-panel: #0f1720;
+  --bg-panel-elev: #162231;
+  --bg-panel-hover: #1e2d3f;
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --radius-btn: 7px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: #0b1117;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 370px;
+  z-index: 1;
+}
+
+/* Patrón Windy: desaturar base satelital al proyectar física cromática */
+body.windy-grayscale .leaflet-tile-pane {
+  filter: grayscale(100%) brightness(0.88) contrast(1.05);
+}
+
+.leaflet-bottom.leaflet-right {
+  bottom: 16px;
+  right: 12px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-panel {
+  background: rgba(15, 23, 32, 0.96);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Menú Lateral Izquierdo Fijo (Siempre Abierto) */
+.sidebar-dock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 370px;
+  z-index: 1000;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-section {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#slot-top-dock {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #ffffff;
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.brand-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.basin-select {
+  margin-top: 4px;
+  width: 100%;
+  background: var(--bg-panel-elev);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+/* 4 Pestañas claras */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background: rgba(2, 6, 23, 0.55);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-tab {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: var(--bg-panel-hover);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.sub-section {
+  background: rgba(2, 6, 23, 0.25);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(2, 6, 23, 0.55);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-mode, .btn-primary, .btn-secondary, .btn-icon {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.btn-mode {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.btn-mode.active {
+  background: var(--bg-panel-hover);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.inline-legend {
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.legend-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.legend-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1b4965 0%, #5fa8d3 35%, #e9c46a 70%, #d62828 100%);
+  margin-bottom: 4px;
+}
+
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.timeline-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.timeline-meta, .timeline-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+}
+
+.timeline-label {
+  font-weight: 600;
+}
+
+#timeline-slider {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.epistemology-pill {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Área central desplazable */
+.panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+
+.empty-hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding: 12px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 8px;
+}
+
+.inspector-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sidebar-header h2 {
+  font-size: 14.5px;
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+.sidebar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sidebar-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+
+.metric-label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.epistemology-box {
+  font-size: 12px;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 8px 12px;
+}
+
+.btn-primary:hover {
+  background: #0369a1;
+}
+
+.btn-secondary {
+  background: var(--bg-panel-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 10px;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover {
+  color: var(--text-primary);
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Pie fijo: Reporte + Créditos */
+.panel-credits-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: #0b121a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.credits-line {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.credits-line strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.credits-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.credits-link:hover {
+  text-decoration: underline;
+}
+
+/* Lector Editorial a Pantalla Completa (sale del modo satelital para Prensa y Ciencia) */
+.fullpage-reader {
+  position: absolute;
+  top: 0;
+  left: 370px;
+  right: 0;
+  bottom: 0;
+  z-index: 1060;
+  background: #0b1117;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.reader-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 34px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reader-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.reader-topbar h2 {
+  font-size: 22px;
+  margin-top: 6px;
+  letter-spacing: -0.015em;
+}
+
+.reader-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.profile-card {
+  background: rgba(15, 23, 32, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-card strong {
+  font-size: 13.5px;
+  color: #e0f2fe;
+}
+
+.profile-card p {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.48;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.glossary-item {
+  background: rgba(2, 6, 23, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.glossary-item strong {
+  color: #7dd3fc;
+}
+
+.news-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #121c27;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.news-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: #162332;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.news-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(2, 6, 23, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.report-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.report-form input[type="number"],
+.report-form select,
+.report-form textarea {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 7px 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  color: var(--text-primary) !important;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Observatorio Flotante del Cuerpo de Agua (Derecha del Mapa) */
+.water-lens {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 392px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  z-index: 1020;
+  background: rgba(15, 23, 32, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 11px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.lens-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lens-header h3 {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.lens-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lens-card {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lens-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+
+.mini-switch {
+  display: flex;
+  gap: 2px;
+}
+
+.mini-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mini-btn.active {
+  background: var(--accent-strong);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.lens-chip-img {
+  width: 100%;
+  height: 156px;
+  object-fit: cover;
+  border-radius: 5px;
+  image-rendering: pixelated;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.lens-canvas {
+  width: 100%;
+  height: 156px;
+  border-radius: 5px;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.lens-no-img {
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.lens-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lens-timeline input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* Paper Ligero IMRaD (Pestaña Ciencia) */
+.paper-meta-box {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #e0f2fe;
+}
+
+.paper-h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.paper-h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.paper-figure {
+  margin: 4px 0;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.paper-figure img {
+  width: 100%;
+  border-radius: 5px;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.paper-figure figcaption {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.paper-refs {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.paper-p {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.paper-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+
+.paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.paper-table th,
+.paper-table td {
+  padding: 5px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.paper-table th {
+  background: rgba(2, 6, 23, 0.55);
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.paper-formula {
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 8px 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.math-block {
+  overflow-x: auto;
+  padding: 4px 0;
+  color: #e0f2fe;
+}
+
+.math-block .katex-display {
+  margin: 4px 0;
+  font-size: 0.95em;
+}
+
+.paper-formula code {
+  display: inline-block;
+  margin: 3px 0;
+  padding: 1px 5px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.paper-formula span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .sidebar-dock {
+    width: 100vw;
+    height: 55vh;
+    top: auto;
+    bottom: 0;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+  #map {
+    left: 0;
+    bottom: 55vh;
+  }
+  .water-lens {
+    width: calc(100vw - 20px);
+    top: 10px;
+    right: 10px;
+    max-height: 44vh;
+  }
+  .fullpage-reader {
+    left: 0;
+    bottom: 55vh;
+  }
+  .reader-container {
+    padding: 16px;
+  }
+}

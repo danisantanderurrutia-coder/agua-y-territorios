@@ -1,0 +1,32 @@
+{
+  "default_basin": "mapocho",
+  "basins": [
+    {
+      "id": "mapocho",
+      "name": "Río Mapocho — Zona Los Bronces",
+      "center": [-33.33, -70.44],
+      "zoom": 11,
+      "bbox": [-70.65, -33.43, -70.24, -33.12],
+      "rois_file": "data/mapocho_rois.geojson",
+      "has_simulator": true
+    },
+    {
+      "id": "aconcagua",
+      "name": "Río Aconcagua — Cordillera y Valle",
+      "center": [-32.83, -70.75],
+      "zoom": 10,
+      "bbox": [-71.35, -32.98, -70.20, -32.62],
+      "rois_file": "data/basins/aconcagua_rois.geojson",
+      "has_simulator": false
+    },
+    {
+      "id": "cruces",
+      "name": "Humedal Río Cruces — Valdivia",
+      "center": [-39.68, -73.18],
+      "zoom": 11,
+      "bbox": [-73.32, -39.82, -73.02, -39.48],
+      "rois_file": "data/basins/cruces_rois.geojson",
+      "has_simulator": false
+    }
+  ]
+}
