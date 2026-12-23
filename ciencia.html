@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paper IMRaD y Manual — Agua y Territorios</title>
+  <meta name="description" content="Nota metodológica IMRaD, auditoría radiométrica Sentinel-2 L2A y manual de uso de Agua y Territorios." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Paper IMRaD y Manual — Agua y Territorios" />
+  <meta property="og:description" content="Metodología abierta Sentinel-2 L2A, ecuaciones bio-ópticas en LaTeX, resultados en vivo y límites epistemológicos." />
+  <meta property="og:image" content="https://danisantanderurrutia-coder.github.io/agua-y-territorios/data/docs/fig2_lente_temporal_corregido.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
   <link rel="apple-touch-icon" href="./ui/logo-agua.png?v=2" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -26,7 +32,7 @@
   </header>
 
   <main class="paper-sheet">
-    <div class="paper-kicker">Nota Metodológica IMRaD · v0.6 · Ciencia Abierta</div>
+    <div class="paper-kicker">Nota Metodológica IMRaD · v1.0 · Ciencia Abierta</div>
     <h1 class="paper-title">Agua y Territorios: Observatorio Abierto Multi-Satélite y de Ciencia Ciudadana para Cuerpos de Agua Andinos</h1>
     <div class="paper-authors">
       <span><strong>Daniel Santander</strong> · Diciembre 2026 · Cuenca Maipo–Mapocho, Chile</span>
@@ -100,7 +106,7 @@
           <tbody>
             <tr><td><strong>Series Sentinel-2 L2A</strong></td><td>Element84 Earth Search STAC (<code>19HCD</code> + <code>19HCC</code>)</td><td>Activo con datos reales (7 bandas + chips PNG)</td></tr>
             <tr><td><strong>Red fluvial RM (51 cauces)</strong></td><td>OpenStreetMap (Overpass API)</td><td>Activo con datos reales</td></tr>
-            <tr><td><strong>Polígonos de Reservorios</strong></td><td><code>water_reservoirs.geojson</code> (Batuco, El Yeso, Cruces)</td><td>Activo (cuerpos abiertos con píxeles puros)</td></tr>
+            <tr><td><strong>Polígonos de Reservorios</strong></td><td><code>water_reservoirs.geojson</code> (Batuco y El Yeso, RM)</td><td>Activo (cuerpos abiertos con píxeles puros)</td></tr>
             <tr><td><strong>Reportes, Prensa y Comentarios</strong></td><td><code>/api/reports</code>, <code>/api/news</code>, <code>/api/comments</code></td><td>Activo (escapado anti-XSS, rate-limit y semilla de ejemplo)</td></tr>
             <tr><td><strong>Sondas IoT Abiertas</strong></td><td><code>POST /api/telemetry/ingest</code> (OGC SensorThings · ESP32/Mayfly)</td><td>API activa (1 estación demo; lista para hardware real)</td></tr>
             <tr><td><strong>Hidrología DGA (SNIA)</strong></td><td><code>scripts/sync_dga.py</code> (BNA <code>05722002-3</code>, <code>05720001-4</code>)</td><td>Conector listo (caudal referencial; espera CSV en <code>raw_dga/</code>)</td></tr>
@@ -192,7 +198,7 @@
 
       <figure class="acad-fig">
         <img src="./data/docs/fig2_lente_temporal_corregido.png" alt="Observatorio Flotante en Corral Quemado 2026-12-03" />
-        <figcaption><strong>Figura 2 — Lente Temporal Auditado (MAP-2 Corral Quemado, 2026-12-03):</strong> Con <em>Solo despejadas (4/7)</em> activo, el chip real Sentinel-2 se contrasta con el cuerpo de agua proxy (FUI 15/21, TSM ~32 mg/L, I_Fe 1.77x, I_Clay 1.52x) y su firma espectral de 7 bandas.</figcaption>
+        <figcaption><strong>Figura 2 — Lente Temporal Auditado (MAP-2 Corral Quemado, 2026-12-03):</strong> Con <em>Solo despejadas</em> activo, el chip real Sentinel-2 se contrasta con el cuerpo de agua proxy (FUI 15/21, TSM ~32 mg/L, I_Fe 1.77x, I_Clay 1.52x) y su firma espectral de 7 bandas; al desmarcar el filtro se auditan también las pasadas nubladas recientes hasta el 18 de diciembre.</figcaption>
       </figure>
 
       <figure class="acad-fig">
@@ -202,9 +208,9 @@
     </section>
 
     <section id="sec-discusion">
-      <h2>5. Discusión: Brecha Orbital (14–22 Dic) y Límites Epistemológicos</h2>
+      <h2>5. Discusión: Brecha Meteorológica y Orbital (04–22 Dic) y Límites Epistemológicos</h2>
       <p>
-        La auditoría de los catálogos públicos Element84 y Microsoft Planetary Computer verificó que entre el <strong>14 y el 22 de diciembre de 2026</strong> no hubo ninguna pasada óptica pública despejada sobre el Río Mapocho: la escena del <code>12-15</code> (<code>R053</code>) cayó en borde de órbita (<code>80.4% nodata</code>), la del <code>12-18</code> (<code>R096</code>) tuvo <strong>98.7% nubes</strong> y el siguiente sobrevuelo completo ocurre el <code>2026-12-23 (~14:37 UTC)</code>.
+        La auditoría conjunta de los catálogos públicos <strong>Element84</strong>, <strong>Copernicus Data Space</strong>, <strong>Microsoft Planetary Computer</strong> y <strong>USGS LandsatLook</strong> verificó por qué las últimas lecturas ópticas despejadas del Mapocho corresponden a inicios de diciembre (<code>2026-12-03</code> en cordillera <code>MAP-1..MAP-4</code> y <code>2026-12-08</code> solo en <code>MAP-1</code>): todas las pasadas que cubrieron la cuenca entre el <strong>4 y el 22 de diciembre de 2026</strong> presentaron nubosidad total sobre las estaciones — Sentinel-2 órbita <code>R096</code> el <code>12-08</code> (81%), <code>12-10</code> (99.6%), <code>12-13</code> (71.7% + 75–81% nieve en <code>MAP-1</code>) y <code>12-18</code> (98.7%), más Landsat-9 <code>233/083</code> el <code>12-04</code> (81.6%) y <code>12-20</code> (94.2%). En contraste, las escenas Sentinel-2 despejadas del <code>12-15</code> (<code>R053</code>) no cubren el Mapocho (<code>80.5% nodata</code> en el borde oeste de la grilla). El visor incorpora las pasadas nubladas hasta el <code>12-18</code> para inspección transparente; el siguiente sobrevuelo Sentinel-2 completo (<code>S2B R096</code>) ocurre el <code>2026-12-23 (~14:37 UTC)</code> y se incorpora con <code>npm run sync:s2</code>.
       </p>
       <p>
         <strong>Límite fundamental:</strong> Ningún satélite óptico mide metales disueltos incoloros (As, Pb, Hg, Cu disuelto), pH ni coliformes fecales, y en ríos de 6–15 m el píxel de 10 m incluye ribera. Por ello <em>Agua y Territorios</em> no sustituye análisis acreditados (INN/ETFA), sino que opera como sistema abierto de alerta óptica temprana articulado con DGA, SMA, reportes ciudadanos y sondas comunitarias abiertas.

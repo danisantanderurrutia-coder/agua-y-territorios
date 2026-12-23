@@ -52,30 +52,6 @@
           [-70.105, -33.655]
         ]]
       }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "RES-CRUCES",
-        "basin": "cruces",
-        "name": "Santuario de la Naturaleza Carlos Anwandter",
-        "category": "Humedal Ramsar",
-        "area_ha_est": 4877,
-        "pure_water_pixels": "Muy Alto (ideal para monitoreo continuo NDCI clorofila y CDOM)",
-        "ndti_ref": -0.04,
-        "fui_ref": 10,
-        "epistemology_badge": "🟦 Polígono Humedal Ramsar (Referencial)"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [-73.215, -39.635],
-          [-73.155, -39.635],
-          [-73.155, -39.715],
-          [-73.215, -39.715],
-          [-73.215, -39.635]
-        ]]
-      }
     }
   ]
 }

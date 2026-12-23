@@ -249,6 +249,14 @@
     if (!obs) return;
 
     const clearCount = allObs.filter((o) => o.valid).length;
+    const latestValid = [...allObs].reverse().find((o) => o.valid);
+    const newerCloudy = latestValid
+      ? allObs.filter((o) => !o.valid && o.date > latestValid.date).map((o) => o.date.slice(5))
+      : [];
+    const cloudyNote =
+      onlyClear && newerCloudy.length
+        ? `<div style="font-size:10.5px;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:5px 7px;line-height:1.35;">Pasadas más recientes (${newerCloudy.join(', ')}) cubiertas por nubes/nieve sobre este tramo. Desmarca <em>Solo despejadas</em> para inspeccionarlas.</div>`
+        : '';
     const sensorLabel = obs.sensor || 'Sentinel-2 L2A (10m)';
     const chipUrl = chipMode === 'ndti' ? safeChip(obs.chip_ndti) : safeChip(obs.chip_rgb);
     const alertsHtml = (obs.alerts || [])
@@ -323,6 +331,7 @@
           <span class="tabular-nums" style="color:#0f2942;font-weight:600;">${esc(obs.date)}</span>
         </div>
         <input id="lens-slider" type="range" min="0" max="${Math.max(0, obsList.length - 1)}" value="${activeIndex}" />
+        ${cloudyNote}
         ${buildSparklineSvg(obsList, activeIndex)}
       </div>
 

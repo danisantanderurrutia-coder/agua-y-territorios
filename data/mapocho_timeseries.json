@@ -1,7 +1,7 @@
 {
-  "basin": "Río Mapocho (Estero San Francisco -> Peñaflor · Sentinel-2 L2A PB05.13 offset corregido)",
-  "radiometry": "rho = DN * 0.0001 - 0.1 (ESA Processing Baseline 05.13)",
-  "generated_utc": "2026-12-22T23:57:17.937032+00:00",
+  "basin": "Río Mapocho (Estero San Francisco -> Peñaflor · Sentinel-2 L2A órbita R096)",
+  "radiometry": "rho = DN * 0.0001 (Element84 sentinel-cogs verificado empíricamente, offset=0.0)",
+  "generated_utc": "2026-12-23T00:55:26.423399+00:00",
   "dates": [
     "2026-11-08",
     "2026-11-13",
@@ -10,6 +10,7 @@
     "2026-11-28",
     "2026-12-03",
     "2026-12-08",
+    "2026-12-10",
     "2026-12-13",
     "2026-12-18"
   ],
@@ -73,6 +74,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-1_2026-11-20_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-1_2026-11-20_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-1_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-11-23_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -195,6 +213,23 @@
           "delta_sigma": -4.32
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-1_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -209,6 +244,23 @@
             {
               "level": "info",
               "label": "⚪ ❄️ Nieve sobre la ventana (81%, SCL 11) — excluida para evitar falsos positivos"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-1_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-1_2026-12-18_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
             }
           ]
         }
@@ -321,6 +373,23 @@
           ]
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -414,6 +483,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -423,6 +509,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-2_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-2_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-2_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-2_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -539,6 +642,23 @@
           ]
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -636,6 +756,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -645,6 +782,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-3_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-3_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-3_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-3_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -761,6 +915,23 @@
           ]
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -858,6 +1029,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -867,6 +1055,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-4_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-4_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-4_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-4_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -983,6 +1188,23 @@
           ]
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -1055,6 +1277,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -1064,6 +1303,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-5_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-5_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-5_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-5_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -1184,6 +1440,23 @@
           ]
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -1264,6 +1537,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -1273,6 +1563,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-6_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-6_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-6_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-6_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -1410,6 +1717,23 @@
           "delta_sigma": -2.06
         },
         {
+          "date": "2026-11-23",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2B_19HCD_20261123_0_L2A",
+          "scene_cloud_pct": 94.1,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-11-23_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-11-23_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-11-28",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2C_19HCD_20261128_0_L2A",
@@ -1482,6 +1806,23 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCD_20261210_1_L2A",
+          "scene_cloud_pct": 99.6,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-12-10_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
           "date": "2026-12-13",
           "sensor": "Sentinel-2 L2A (10m)",
           "scene_id": "S2B_19HCD_20261213_0_L2A",
@@ -1491,6 +1832,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-7_2026-12-13_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-7_2026-12-13_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2C_19HCD_20261218_0_L2A",
+          "scene_cloud_pct": 98.7,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-7_2026-12-18_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-7_2026-12-18_s2_ndti.png",
           "alerts": [
             {
               "level": "info",
@@ -1683,6 +2041,23 @@
           "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
           "chip_rgb": "/data/chips/ts/map-8_2026-12-08_s2_rgb.png",
           "chip_ndti": "/data/chips/ts/map-8_2026-12-08_s2_ndti.png",
+          "alerts": [
+            {
+              "level": "info",
+              "label": "⚪ ☁️ Nubosidad o sombra local (SCL) — sin lectura óptica"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "sensor": "Sentinel-2 L2A (10m)",
+          "scene_id": "S2A_19HCC_20261210_1_L2A",
+          "scene_cloud_pct": 99.9,
+          "local_cloud_pct": 100.0,
+          "valid": false,
+          "reason": "☁️ Nubosidad o sombra local (SCL) — sin lectura óptica",
+          "chip_rgb": "/data/chips/ts/map-8_2026-12-10_s2_rgb.png",
+          "chip_ndti": "/data/chips/ts/map-8_2026-12-10_s2_ndti.png",
           "alerts": [
             {
               "level": "info",

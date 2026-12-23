@@ -407,7 +407,7 @@
 
     try {
       const bboxStr = (activeBasin.bbox || [-70.65, -33.43, -70.24, -33.12]).join(',');
-      const res = await fetch(`/api/stac/search?days=90&max_cloud=35&bbox=${encodeURIComponent(bboxStr)}`);
+      const res = await fetch(`/api/stac/search?days=60&max_cloud=100&bbox=${encodeURIComponent(bboxStr)}`);
       const data = await res.json();
       stacPasses = (data.items || []).sort((a, b) => (a.datetime || '').localeCompare(b.datetime || ''));
 

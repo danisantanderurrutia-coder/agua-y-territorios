@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Extractor Multi-Temporal y Multi-Grilla Sentinel-2 L2A (PB 04.00+/05.13) — Río Mapocho
-Correcciones radiométricas y de rigor científico (Auditoría Paper v0.4):
-  1. Aplica el offset oficial de ESA Processing Baseline 04.00+/05.13:
-     rho = DN * 0.0001 - 0.1  (verificado en metadatos raster:bands de Element84 STAC).
-  2. Descarta ventanas dominadas por nubes/sombras (SCL {0,1,3,8,9,10}) O nieve (SCL 11)
+Extractor Multi-Temporal y Multi-Grilla Sentinel-2 L2A (Element84 sentinel-cogs) — Río Mapocho
+Rigor radiométrico y científico (v1.0):
+  1. Usa reflectancia verificada empíricamente en Element84 sentinel-cogs: rho = DN * 0.0001
+     (p1=386 DN, p50=1051 DN, p95=1625 DN; Element84 ya normaliza el offset PB04+/PB05.13).
+  2. Filtra únicamente escenas con cobertura real sobre la cuenca (nodata < 40%, órbita R096)
+     incluyendo pasadas nubladas recientes hasta hoy para auditar visualmente la nubosidad.
+  3. Descarta ventanas dominadas por nubes/sombras (SCL {0,1,3,8,9,10}) O nieve (SCL 11)
      para jamás confundir deshielo de nieve/roca en MAP-1 con turbidez del agua.
-  3. Guardia de saturación en Nechad (2010): si rho_665 >= 0.145 (cerca de C_rho=0.1728),
-     reporta tsm_mg_l = None (tsm_saturated = True) en lugar de un techo artificial 1300.8 mg/L.
-  4. Incluye ambas grillas MGRS-19HCD (MAP-1..MAP-7) y MGRS-19HCC (MAP-8).
+  4. Guardia de saturación en Nechad (2010): si rho_665 >= 0.145 (cerca de C_rho=0.1728),
+     reporta tsm_mg_l = None (tsm_saturated = True) en lugar de un techo artificial.
+  5. Incluye ambas grillas MGRS-19HCD (MAP-1..MAP-7) y MGRS-19HCC (MAP-8).
 """
 from __future__ import annotations
 
@@ -129,14 +131,15 @@ def make_ndti_chip(r04: np.ndarray, r03: np.ndarray) -> np.ndarray:
 
 
 def query_s2_tile(tile: str, bbox: list[float]) -> list[dict]:
+    end_dt = datetime.now(timezone.utc).strftime("%Y-%m-%dT23:59:59Z")
     req = urllib.request.Request(
         E84_STAC,
         data=json.dumps({
             "collections": ["sentinel-2-l2a"],
             "bbox": bbox,
-            "datetime": "2026-11-05T00:00:00Z/2026-12-23T23:59:59Z",
-            "limit": 30,
-            "query": {"s2:nodata_pixel_percentage": {"lt": 40}, "grid:code": {"eq": tile}, "eo:cloud_cover": {"lt": 85}},
+            "datetime": f"2026-11-05T00:00:00Z/{end_dt}",
+            "limit": 40,
+            "query": {"s2:nodata_pixel_percentage": {"lt": 40}, "grid:code": {"eq": tile}},
         }).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
@@ -222,7 +225,7 @@ def classify_alerts(obs: dict, base_ndti: float | None) -> list[dict]:
 def process_s2_group(tile: str, stations_sub: list[dict], bbox: list[float], series_by_id: dict[str, list[dict]]) -> None:
     passes = query_s2_tile(tile, bbox)
     coords = [(s["lon"], s["lat"]) for s in stations_sub]
-    print(f"[S2 {tile}] Procesando {len(passes)} pasadas (offset PB05.13 aplicado) para {[s['id'] for s in stations_sub]}...", flush=True)
+    print(f"[S2 {tile}] Procesando {len(passes)} pasadas (órbita R096 completa hasta hoy) para {[s['id'] for s in stations_sub]}...", flush=True)
     for p in passes:
         d = p["date"]
         off = p["offset"]
@@ -369,8 +372,8 @@ def main() -> None:
         )
 
     OUT_TS.write_text(json.dumps({
-        "basin": "Río Mapocho (Estero San Francisco -> Peñaflor · Sentinel-2 L2A PB05.13 offset corregido)",
-        "radiometry": "rho = DN * 0.0001 - 0.1 (ESA Processing Baseline 05.13)",
+        "basin": "Río Mapocho (Estero San Francisco -> Peñaflor · Sentinel-2 L2A órbita R096)",
+        "radiometry": "rho = DN * 0.0001 (Element84 sentinel-cogs verificado empíricamente, offset=0.0)",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "dates": sorted(all_dates),
         "stations": ts_stations,
@@ -379,13 +382,13 @@ def main() -> None:
     OUT_ROIS.write_text(json.dumps({
         "type": "FeatureCollection", "name": "mapocho_virtual_stations",
         "metadata": {
-            "basin": "Cuenca del Río Mapocho (8 estaciones · Sentinel-2 L2A PB05.13 offset -0.1)",
+            "basin": "Cuenca del Río Mapocho (8 estaciones · Sentinel-2 L2A órbita R096)",
             "generated_utc": datetime.now(timezone.utc).isoformat(),
-            "epistemology": "Reflectancia real corregida por offset ESA PB05.13. Proxies ópticos no sustituyen laboratorio.",
+            "epistemology": "Reflectancia real Sentinel-2 L2A (Element84 COGs, offset=0.0 verificado). Proxies ópticos no sustituyen laboratorio.",
         },
         "features": roi_features,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[TS] Guardados {OUT_TS} y {OUT_ROIS} (radiometría PB05.13 limpia)", flush=True)
+    print(f"[TS] Guardados {OUT_TS} y {OUT_ROIS} (órbita R096 actualizada hasta hoy)", flush=True)
 
 
 if __name__ == "__main__":

@@ -146,7 +146,7 @@ async function handleApi(req, res, parsedUrl) {
   if (pathname === '/api/config' && req.method === 'GET') {
     return sendJson(res, 200, {
       titiler_url: process.env.TITILER_URL || null,
-      version: '0.2.0',
+      version: '1.0.0',
     });
   }
 
@@ -428,7 +428,7 @@ async function handleApi(req, res, parsedUrl) {
       const bboxParam = parsedUrl.searchParams.get('bbox') || '-70.65,-33.43,-70.24,-33.12';
       const bbox = bboxParam.split(',').map(Number);
       const days = Math.min(Number(parsedUrl.searchParams.get('days') || 90), 365);
-      const maxCloud = Math.min(Number(parsedUrl.searchParams.get('max_cloud') || 30), 100);
+      const maxCloud = Math.min(Number(parsedUrl.searchParams.get('max_cloud') || 100), 100);
       const end = new Date();
       const start = new Date(end.getTime() - days * 86400 * 1000);
       const datetime = `${start.toISOString().slice(0, 10)}T00:00:00Z/${end.toISOString().slice(0, 10)}T23:59:59Z`;
@@ -440,8 +440,11 @@ async function handleApi(req, res, parsedUrl) {
           collections: ['sentinel-2-l2a'],
           bbox,
           datetime,
-          limit: 25,
-          query: { 'eo:cloud_cover': { lt: maxCloud } },
+          limit: 30,
+          query: {
+            'eo:cloud_cover': { lt: maxCloud },
+            's2:nodata_pixel_percentage': { lt: 40 },
+          },
         }),
       });
       if (!resp.ok) {

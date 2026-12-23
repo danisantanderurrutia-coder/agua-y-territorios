@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "name": "mapocho_virtual_stations",
   "metadata": {
-    "basin": "Cuenca del Río Mapocho (8 estaciones · Sentinel-2 L2A PB05.13 offset -0.1)",
-    "generated_utc": "2026-12-22T23:57:17.943359+00:00",
-    "epistemology": "Reflectancia real corregida por offset ESA PB05.13. Proxies ópticos no sustituyen laboratorio."
+    "basin": "Cuenca del Río Mapocho (8 estaciones · Sentinel-2 L2A órbita R096)",
+    "generated_utc": "2026-12-23T00:55:26.427229+00:00",
+    "epistemology": "Reflectancia real Sentinel-2 L2A (Element84 COGs, offset=0.0 verificado). Proxies ópticos no sustituyen laboratorio."
   },
   "features": [
     {

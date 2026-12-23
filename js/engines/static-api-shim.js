@@ -146,14 +146,14 @@
     }
 
     if (p === '/api/config') {
-      return jsonResp({ titiler_url: null, static_mode: true, version: '0.5.0' });
+      return jsonResp({ titiler_url: null, static_mode: true, version: '1.0.0' });
     }
 
     if (p === '/api/stac/search') {
       try {
         const bbox = (u.searchParams.get('bbox') || '-70.65,-33.43,-70.24,-33.12').split(',').map(Number);
         const days = Math.min(Number(u.searchParams.get('days') || 90), 365);
-        const maxCloud = Math.min(Number(u.searchParams.get('max_cloud') || 35), 100);
+        const maxCloud = Math.min(Number(u.searchParams.get('max_cloud') || 100), 100);
         const end = new Date();
         const start = new Date(end.getTime() - days * 86400 * 1000);
         const resp = await origFetch('https://earth-search.aws.element84.com/v1/search', {
@@ -163,8 +163,11 @@
             collections: ['sentinel-2-l2a'],
             bbox,
             datetime: `${start.toISOString().slice(0, 10)}T00:00:00Z/${end.toISOString().slice(0, 10)}T23:59:59Z`,
-            limit: 25,
-            query: { 'eo:cloud_cover': { lt: maxCloud } },
+            limit: 30,
+            query: {
+              'eo:cloud_cover': { lt: maxCloud },
+              's2:nodata_pixel_percentage': { lt: 40 },
+            },
           }),
         });
         const j = await resp.json();
