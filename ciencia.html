@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paper IMRaD y Manual — Agua y Territorios</title>
-  <meta name="description" content="Nota metodológica IMRaD, auditoría radiométrica Sentinel-2 L2A y manual de uso de Agua y Territorios." />
+  <title>Paper Metodológico — Agua y Territorios</title>
+  <meta name="description" content="Artículo metodológico, auditoría radiométrica Sentinel-2 L2A y evaluación de escenarios en la cuenca del Río Mapocho." />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Paper IMRaD y Manual — Agua y Territorios" />
-  <meta property="og:description" content="Metodología abierta Sentinel-2 L2A, ecuaciones bio-ópticas en LaTeX, resultados en vivo y límites epistemológicos." />
+  <meta property="og:title" content="Paper Metodológico — Agua y Territorios" />
+  <meta property="og:description" content="Observatorio abierto multi-satélite y de ciencia ciudadana para cuerpos de agua andinos." />
   <meta property="og:image" content="https://danisantanderurrutia-coder.github.io/agua-y-territorios/data/docs/fig2_lente_temporal_corregido.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
@@ -32,8 +32,8 @@
   </header>
 
   <main class="paper-sheet">
-    <div class="paper-kicker">Nota Metodológica IMRaD · v1.0 · Ciencia Abierta</div>
-    <h1 class="paper-title">Agua y Territorios: Observatorio Abierto Multi-Satélite y de Ciencia Ciudadana para Cuerpos de Agua Andinos</h1>
+    <div class="paper-kicker">Nota Técnica y Metodológica · Versión 1.0 · Ciencia Abierta</div>
+    <h1 class="paper-title">Agua y Territorios: monitoreo óptico satelital y ciencia ciudadana en la cuenca andina del Río Mapocho</h1>
     <div class="paper-authors">
       <span><strong>Daniel Santander</strong> · Diciembre 2026 · Cuenca Maipo–Mapocho, Chile</span>
       <div class="no-print" style="display:flex;gap:8px;">
@@ -42,183 +42,198 @@
       </div>
     </div>
 
-    <nav class="toc-bar" aria-label="Índice del documento">
-      <a href="#sec-guia">0. Guía Simple</a>
-      <a href="#sec-intro">1. Introducción</a>
-      <a href="#sec-metodos">2. Métodos y Ecuaciones</a>
-      <a href="#sec-resultados">3. Resultados en Vivo</a>
-      <a href="#sec-manual">4. Manual Visual</a>
-      <a href="#sec-discusion">5. Discusión</a>
-      <a href="#sec-refs">6. Referencias</a>
-    </nav>
-
-    <div class="abstract-box">
-      <strong>Resumen (Abstract):</strong> Presentamos la arquitectura científica, el origen verificable de los datos y la guía práctica de uso de <em>Agua y Territorios</em>, aplicado al seguimiento óptico del Río Mapocho (Nov–Dic 2026, 8 estaciones y 51 cauces de la RM). El flujo utiliza reflectancia verificada empíricamente sobre COGs Sentinel-2 L2A de Element84, descarta estrictamente nubes y nieve (<code>SCL</code>), protege la ecuación TSM de Nechad contra saturación por ribera y articula conectores abiertos (DGA, SMA/SNIFA, telemetría comunitaria IoT y geoquímica PHREEQC) bajo estricta honestidad epistemológica.
-    </div>
-
-    <section id="sec-guia">
-      <h2>0. Guía Rápida en Lenguaje Simple</h2>
+    <section class="abstract-section" aria-label="Resumen">
+      <div class="abstract-label">Resumen</div>
       <p>
-        En una frase: esta plataforma mira los ríos y humedales desde el espacio (satélites públicos Sentinel-2) para detectar si el agua cambió de color o turbidez, lo cruza con datos oficiales y reportes de vecinos, y estima cuánto puede dañar la agricultura o cuánto ayuda restaurar un humedal. <strong>Regla de oro:</strong> el satélite ve <em>cambios de color y sedimentos</em>; nunca mide venenos invisibles ni reemplaza un análisis químico de laboratorio.
+        Presentamos la formulación científica, la auditoría radiométrica y el funcionamiento operativo de <em>Agua y Territorios</em>, un observatorio abierto diseñado para seguir cambios ópticos en cuerpos de agua andinos mediante imágenes satelitales públicas Sentinel-2 L2A, reportes ciudadanos georreferenciados y modelación exploratoria de vertidos. El estudio de caso cubre ocho estaciones distribuidas a lo largo de 72 km del Río Mapocho (desde el Estero San Francisco hasta Peñaflor) durante noviembre y diciembre de 2026. Mostramos cómo una lectura rigurosa de la reflectancia de superficie —verificada empíricamente sobre archivos COG de Element84, con exclusión estricta de nubes y nieve y control de saturación por ribera— permite detectar anomalías de turbidez y color sin sobre-afirmar conclusiones químicas que el satélite no puede medir. Asimismo, integramos un modelo acoplado de transporte unidimensional, pérdidas agrícolas y depuración mediante humedales construidos para evaluar escenarios de mitigación.
       </p>
-      <div class="profile-grid">
-        <div class="profile-card">
-          <strong>Si eres vecino/a o periodista</strong>
-          En el Visor haz clic en cualquier círculo sobre el Río Mapocho para abrir el Observatorio Flotante: verás la foto satelital real y un dibujo vivo del agua. Mueve el deslizador para ver cómo cambió en el mes. Si hubo nubes, puedes reportar desde la portada o comentar en reportes y noticias.
-        </div>
-        <div class="profile-card">
-          <strong>Si eres agricultor/a o junta de riego</strong>
-          En la pestaña Simulador del Visor elige un tipo de vertido, caudal, tu cultivo y hectáreas. Verás las horas estimadas de llegada a bocatomas, el semáforo de riego NCh 1333, el rango de pérdidas (±35%) y el ahorro de instalar un Humedal de Depuración.
-        </div>
-        <div class="profile-card">
-          <strong>Si eres investigador/a o técnico/a</strong>
-          En las secciones 2 a 6 encuentras la auditoría radiométrica de Sentinel-2, las fórmulas en LaTeX, la tabla dinámica de resultados sin drift, el estado de los conectores DGA/SMA/IoT/PHREEQC y las referencias revisadas por pares.
-        </div>
-      </div>
-
-      <h3>Mini-Glosario de 1 minuto</h3>
-      <div class="glossary-grid">
-        <div class="glossary-item"><strong>NDTI (Turbidez)</strong>Compara luz roja y verde reflejada por el agua. Valores mayores indican más sedimento o cambio óptico hacia tonos ocres.</div>
-        <div class="glossary-item"><strong>Forel-Ule (FUI 1–21)</strong>Escala histórica del color natural del agua: 1 es azul profundo cristalino; 21 es marrón/ocre muy turbio.</div>
-        <div class="glossary-item"><strong>Píxel mixto (10 m)</strong>Cada píxel de Sentinel-2 cubre 10×10 m. En ríos angostos de montaña, un píxel mezcla agua con rocas de la orilla.</div>
-        <div class="glossary-item"><strong>STAC / COG</strong>Estándar abierto que permite leer solo el tramo del río que interesa en segundos, sin descargar escenas de 1 GB.</div>
-        <div class="glossary-item"><strong>NCh 1333</strong>Norma chilena de requisitos de calidad del agua para riego agrícola (sales, sólidos y riesgo sanitario).</div>
-        <div class="glossary-item"><strong>Humedal NbS (k–C*)</strong>Solución basada en la naturaleza: humedal vegetado que filtra sedimentos, nutrientes y metales particulados.</div>
+      <div class="keywords-line">
+        <strong>Palabras clave:</strong> Sentinel-2 L2A; turbidez óptica (NDTI); color Forel-Ule; ciencia ciudadana; Río Mapocho; humedales construidos; honestidad epistemológica.
       </div>
     </section>
 
-    <section id="sec-intro">
+    <article>
       <h2>1. Introducción</h2>
       <p>
-        Ante eventos de alteración fluvial en cuencas andinas (vertidos mineros, drenaje ácido, aluviones o descargas urbanas en la cuenca Maipo–Mapocho), las comunidades y agricultores enfrentan dos brechas: información pública dispersa o diferida, e imágenes satelitales difíciles de interpretar sin sobre-afirmar conclusiones químicas. <strong>Agua y Territorios</strong> ofrece un observatorio abierto (servidor Node sin dependencias externas, también ejecutable de forma estática en GitHub Pages) que separa explícitamente la evidencia satelital, los datos instrumentales, la participación ciudadana y la simulación exploratoria.
+        Cuando ocurre un episodio de alteración fluvial en una cuenca de montaña —ya sea un vertido minero, drenaje ácido, una crecida aluvional o una descarga urbana— quienes viven, cultivan o fiscalizan aguas abajo suelen enfrentar una doble asimetría. Por una parte, los análisis químicos oficiales de laboratorio tardan días o semanas en publicarse y rara vez cubren de manera continua todo el gradiente del río. Por otra, las imágenes satelitales abiertas existen y se actualizan cada pocos días, pero suelen circular como fotografías sueltas difíciles de interpretar, lo que abre espacio tanto a la desinformación como a conclusiones apresuradas sobre toxicidad química que ningún sensor óptico orbital puede confirmar por sí solo.
       </p>
-    </section>
-
-    <section id="sec-metodos">
-      <h2>2. Métodos, Origen de Datos y Ecuaciones</h2>
-
-      <h3>2.1 Matriz de fuentes abiertas y estado real de integración</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Capa / Módulo</th><th>Fuente Abierta / Estándar</th><th>Estado actual honesto</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Series Sentinel-2 L2A</strong></td><td>Element84 Earth Search STAC (<code>19HCD</code> + <code>19HCC</code>)</td><td>Activo con datos reales (7 bandas + chips PNG)</td></tr>
-            <tr><td><strong>Red fluvial RM (51 cauces)</strong></td><td>OpenStreetMap (Overpass API)</td><td>Activo con datos reales</td></tr>
-            <tr><td><strong>Polígonos de Reservorios</strong></td><td><code>water_reservoirs.geojson</code> (Batuco y El Yeso, RM)</td><td>Activo (cuerpos abiertos con píxeles puros)</td></tr>
-            <tr><td><strong>Reportes, Prensa y Comentarios</strong></td><td><code>/api/reports</code>, <code>/api/news</code>, <code>/api/comments</code></td><td>Activo (escapado anti-XSS, rate-limit y semilla de ejemplo)</td></tr>
-            <tr><td><strong>Sondas IoT Abiertas</strong></td><td><code>POST /api/telemetry/ingest</code> (OGC SensorThings · ESP32/Mayfly)</td><td>API activa (1 estación demo; lista para hardware real)</td></tr>
-            <tr><td><strong>Hidrología DGA (SNIA)</strong></td><td><code>scripts/sync_dga.py</code> (BNA <code>05722002-3</code>, <code>05720001-4</code>)</td><td>Conector listo (caudal referencial; espera CSV en <code>raw_dga/</code>)</td></tr>
-            <tr><td><strong>Fiscalización SMA / SNIFA</strong></td><td><code>scripts/sync_sma_snifa.py</code> + portal SNIFA</td><td>Contexto listo (2 puntos con enlace SNIFA; acepta CSV)</td></tr>
-            <tr><td><strong>Geoquímica PHREEQC</strong></td><td><code>scripts/generate_geochem_lookup.py</code> (USGS)</td><td>Curvas referenciales (calibrables con química DGA/ETFA)</td></tr>
-            <tr><td><strong>Expansión Batch</strong></td><td><code>ACOLITE</code>, <code>C2RCC</code>, <code>pysheds</code>, <code>TiTiler</code>, <code>wqchartpy</code></td><td>Conectores listos / fase de escalamiento offline</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>2.2 Bandas Sentinel-2 MSI y auditoría radiométrica</h3>
-      <div class="eq-card">
-        <strong>Conversión DN → Reflectancia en Element84 <code>sentinel-cogs</code> (verificada empíricamente):</strong>
-        <div class="math-block" data-tex="\rho(\lambda) = \mathrm{DN}(\lambda) \times 10^{-4}"></div>
-        <span class="eq-note">Aunque el metadato STAC PB 05.13 lista <code>offset = -0.1</code>, la inspección directa de <code>B04.tif</code> confirmó percentiles <code>p1=386</code>, <code>p50=1051</code>, <code>p95=1625 DN</code> (el bucket COG ya normaliza el offset). Se descartan ventanas con &gt;55% nube/sombra (<code>SCL ∈ {0,1,3,8,9,10}</code>) o &gt;50% nieve (<code>SCL = 11</code>).</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Banda</th><th>λ (nm)</th><th>Res.</th><th>Fenómeno físico / proxy en agua</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>B02</strong> Azul</td><td>490</td><td>10 m</td><td>Penetración en agua clara; absorción por óxidos férricos y CDOM.</td></tr>
-            <tr><td><strong>B03</strong> Verde</td><td>560</td><td>10 m</td><td>Máscara de agua (NDWI) y referencia de color natural.</td></tr>
-            <tr><td><strong>B04</strong> Rojo</td><td>665</td><td>10 m</td><td>Dispersión por sólidos finos, arcillas, relaves y turbidez (NDTI / TSM).</td></tr>
-            <tr><td><strong>B05</strong> Red-Edge</td><td>705</td><td>20 m</td><td>Pico espectral de clorofila-a en embalses y humedales (NDCI).</td></tr>
-            <tr><td><strong>B08</strong> NIR</td><td>842</td><td>10 m</td><td>Absorción total en agua limpia; separa agua de ribera/vegetación.</td></tr>
-            <tr><td><strong>B11–B12</strong> SWIR</td><td>1610–2190</td><td>20 m</td><td>Separación estricta agua/suelo y firma de arcillas (B11/B12).</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>2.3 Ecuaciones Bio-Ópticas, Agrícolas y NbS</h3>
-      <div class="eq-card">
-        <strong>1) Turbidez Óptica — NDTI (Lacaux et al., 2007):</strong>
-        <div class="math-block" data-tex="\mathrm{NDTI} = \frac{\rho_{\mathrm{B04}} - \rho_{\mathrm{B03}}}{\rho_{\mathrm{B04}} + \rho_{\mathrm{B03}}}"></div>
-      </div>
-
-      <div class="eq-card">
-        <strong>2) Sólidos Suspendidos Relativos — TSM (Nechad, Ruddick &amp; Park, 2010):</strong>
-        <div class="math-block" data-tex="\mathrm{TSM}\;[\mathrm{mg\,L^{-1}}] = \frac{A_\rho \cdot \rho_w(665)}{1 - \frac{\rho_w(665)}{C_\rho}}, \qquad A_\rho = 355.85,\; C_\rho = 0.1728"></div>
-        <span class="eq-note">Sobre L2A terrestre (Sen2Cor) sin corrección de brillo especular (<code>ACOLITE/DSF</code>), opera como proxy relativo sin calibración in situ. Si ρ(B04) ≥ 0.145 se declara <em>Saturado (píxel mixto)</em> en vez de un techo artificial.</span>
-      </div>
-
-      <div class="eq-card">
-        <strong>3) Color Forel-Ule 1–21 (Novoa et al., 2013; van der Woerd &amp; Wernand, 2015):</strong>
-        <div class="math-block" data-tex="\alpha = \operatorname{atan2}\!\left(y - \tfrac{1}{3},\; x - \tfrac{1}{3}\right) \pmod{360^\circ}"></div>
-      </div>
-
-      <div class="eq-card">
-        <strong>4) Proxies Mineralógicos y Bio-Ópticos:</strong>
-        <div class="math-block" data-tex="I_{\mathrm{Fe}} = \frac{\rho_{\mathrm{B04}}}{\rho_{\mathrm{B02}}}, \qquad I_{\mathrm{Clay}} = \frac{\rho_{\mathrm{B11}}}{\rho_{\mathrm{B12}}}, \qquad \mathrm{CDOM} = \frac{\rho_{\mathrm{B03}}}{\rho_{\mathrm{B02}}}"></div>
-        <div class="math-block" data-tex="\mathrm{NDCI} = \frac{\rho_{\mathrm{B05}} - \rho_{\mathrm{B04}}}{\rho_{\mathrm{B05}} + \rho_{\mathrm{B04}}} \quad \text{(Mishra \& Mishra, 2012)}"></div>
-      </div>
-
-      <div class="eq-card">
-        <strong>5) Impacto Agrícola y Humedales de Depuración (NbS):</strong>
-        <div class="math-block" data-tex="Y_{\mathrm{rel}} = 100 - b\,(\mathrm{CE} - a) \quad \text{(Maas–Hoffman / FAO-29)}"></div>
-        <div class="math-block" data-tex="R_{\mathrm{NbS}} = R_{\max}\left(1 - e^{-k\,A}\right) \quad \text{(Cinética } k\text{–}C^*\text{, Kadlec \& Wallace)}"></div>
-        <span class="eq-note">Evaluado contra umbrales referenciales NCh 1333 y curvas PHREEQC; costos presentados como rango ±35%.</span>
-      </div>
-    </section>
-
-    <section id="sec-resultados">
-      <h2>3. Resultados en Vivo: Río Mapocho (Nov–Dic 2026)</h2>
       <p>
-        Tabla sincronizada dinámicamente con <code>/api/water/rois</code> (0 desfase numérico). Se reporta Δ-NDTI junto al número de pasadas base de noviembre (<em>n</em>); con <em>n</em> ≤ 4 no se atribuye significancia estadística clásica.
+        <em>Agua y Territorios</em> nace para cerrar esa brecha sin sacrificar rigor. En lugar de presentar el satélite como un sustituto del laboratorio, la plataforma articula cinco capas de evidencia claramente diferenciadas: series ópticas multi-banda de Sentinel-2, registros instrumentales públicos de la Dirección General de Aguas (DGA) y la Superintendencia del Medio Ambiente (SMA), observaciones ciudadanas en terreno con conversación comunitaria abierta, telemetría de sondas de bajo costo y un simulador físico-económico para explorar escenarios de impacto agrícola y restauración ecológica.
       </p>
+      <p>
+        En la Figura 1 se ilustra esta arquitectura sobre la red hidrográfica real de la Región Metropolitana (51 cauces extraídos de OpenStreetMap). Cada marcador en el mapa declara explícitamente el origen de su información, permitiendo que un vecino, un periodista, una junta de riego o un investigador distingan de inmediato qué proviene de un sensor orbital, qué corresponde a un reporte en terreno y qué resulta de un modelo matemático.
+      </p>
+
+      <figure class="acad-fig">
+        <img src="./data/docs/fig1_mapa_rm_corral_quemado.png" alt="Visor satelital Agua y Territorios sobre la red fluvial de la Región Metropolitana" />
+        <figcaption>
+          <strong>Figura 1.</strong> Vista operativa del visor satelital sobre la cuenca del Río Mapocho. El panel izquierdo reúne los controles ópticos, la línea de tiempo Sentinel-2 y la ficha del elemento seleccionado —en este caso un reporte ciudadano de demostración en el Puente El Arrayán junto a su hilo de comentarios—, mientras el lienzo despliega los 51 cauces de la Región Metropolitana y las estaciones de seguimiento.
+        </figcaption>
+      </figure>
+
+      <h2>2. Área de estudio, fuentes abiertas y auditoría radiométrica</h2>
+      <p>
+        El estudio se concentra en un transecto de 72 km del sistema Estero San Francisco–Río Mapocho, estructurado en ocho estaciones virtuales que recorren tres regímenes geomorfológicos distintos: la alta cordillera estrecha aguas abajo de la zona minera Los Bronces (<code>MAP-1</code> y <code>MAP-2</code>, con anchos de cauce de 6 a 18 m), el piedemonte precordillerano donde confluye la estación fluviométrica DGA Los Almendros (<code>MAP-3</code> y <code>MAP-4</code>, 15 a 30 m) y el tramo urbano y agrícola poniente hacia el valle del Maipo (<code>MAP-5</code> a <code>MAP-8</code>, 25 a 70 m). A este corredor fluvial se suman dos cuerpos de agua abiertos de referencia en la Región Metropolitana —la Laguna de Batuco y el Embalse El Yeso— donde el espejo de agua supera ampliamente la resolución espacial de 10 m y ofrece píxeles puros libres de mezcla con riberas.
+      </p>
+      <p>
+        Toda la plataforma consume estándares abiertos sin infraestructura propietaria. Las escenas Sentinel-2 L2A se consultan directamente sobre el catálogo STAC de Element84 Earth Search en formato Cloud-Optimized GeoTIFF (COG), cubriendo tanto la grilla <code>MGRS-19HCD</code> (<code>MAP-1</code> a <code>MAP-7</code>) como <code>MGRS-19HCC</code> (<code>MAP-8</code>). La Tabla 1 resume las fuentes integradas y su estado actual de operación, distinguiendo con transparencia entre capas alimentadas con datos reales en producción y conectores preparados para ingesta continua.
+      </p>
+
       <div class="table-wrap">
+        <div class="table-caption"><strong>Tabla 1.</strong> Fuentes abiertas integradas en <em>Agua y Territorios</em> y estado operativo declarado en la versión 1.0.</div>
         <table>
           <thead>
-            <tr><th>Estación</th><th>km</th><th>Última válida</th><th>NDTI (Δ, n)</th><th>TSM rel.</th><th>I_Fe (B04/B02)</th></tr>
+            <tr><th>Capa o módulo</th><th>Fuente abierta / estándar</th><th>Estado operativo actual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Series Sentinel-2 L2A</td><td>Element84 Earth Search STAC (<code>19HCD</code> y <code>19HCC</code>)</td><td>Activo con datos reales (7 bandas y chips PNG)</td></tr>
+            <tr><td>Red fluvial RM (51 cauces)</td><td>OpenStreetMap (Overpass API)</td><td>Activo con datos reales</td></tr>
+            <tr><td>Reservorios abiertos RM</td><td>Polígonos referenciales (Batuco y El Yeso)</td><td>Activo como referencia de píxel puro</td></tr>
+            <tr><td>Reportes, prensa y comentarios</td><td>Endpoints locales y respaldo estático en GitHub Pages</td><td>Activo (validación anti-XSS y 3 semillas de ejemplo)</td></tr>
+            <tr><td>Hidrología DGA y fiscalización SMA</td><td>Estaciones BNA <code>05722002-3</code> / <code>05720001-4</code> y SNIFA</td><td>Conectores listos (caudal de referencia; acepta CSV oficial)</td></tr>
+            <tr><td>Sondas IoT y geoquímica</td><td>OGC SensorThings (ESP32/Mayfly) y curvas PHREEQC</td><td>API y curvas referenciales listas para calibración local</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.1 Verificación empírica de la reflectancia Sentinel-2</h3>
+      <p>
+        Un error frecuente al trabajar con productos Sentinel-2 de las líneas de procesamiento ESA 04.00+ y 05.13 consiste en restar ciegamente el desplazamiento radiométrico nominal de <code>-0.1</code> indicado en los metadatos originales de ESA. Durante la auditoría de nuestros datos en el repositorio <code>sentinel-cogs</code> de Element84, inspeccionamos directamente la distribución de valores digitales (DN) en la banda roja <code>B04</code> sobre el cauce del Mapocho y obtuvimos percentiles <code>p1 = 386</code>, <code>p50 = 1051</code> y <code>p95 = 1625 DN</code>. Estos valores demuestran que el flujo de conversión COG de Element84 ya entrega los píxeles normalizados; aplicar una segunda resta de <code>0.1</code> anularía erróneamente la señal del agua. En consecuencia, la reflectancia de superficie se calcula directamente mediante:
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="\rho(\lambda) = \mathrm{DN}(\lambda) \times 10^{-4}"></div>
+        <span class="eq-num">(1)</span>
+      </div>
+
+      <p>
+        Para evitar falsos positivos inducidos por la atmósfera o la criosfera andina, cada ventana de extracción se evalúa contra la banda de clasificación de escena (<code>SCL</code>). Se descartan automáticamente todas las observaciones donde más del 55 % de los píxeles corresponde a nubes, cirros o sombras (<code>SCL ∈ {0, 1, 3, 8, 9, 10}</code>), así como aquellas donde la nieve cubre más del 50 % de la ventana (<code>SCL = 11</code>), una salvaguarda esencial en <code>MAP-1</code> para no confundir el retroceso estacional de nieve con una pluma de sedimentos.
+      </p>
+
+      <h2>3. Metodología bio-óptica y modelación de escenarios</h2>
+      <p>
+        El sensor MSI de Sentinel-2 registra la interacción de la luz solar con el agua en distintas longitudes de onda. Mientras la banda azul (<code>B02</code>, 490 nm) penetra en aguas claras y es absorbida por óxidos férricos y materia orgánica disuelta, la banda verde (<code>B03</code>, 560 nm) sirve como referencia de color natural y la banda roja (<code>B04</code>, 665 nm) responde con fuerza a la dispersión producida por sólidos finos, arcillas y relaves en suspensión. A ello se suman el borde rojo (<code>B05</code>, 705 nm), sensible a la clorofila-a en embalses, el infrarrojo cercano (<code>B08</code>, 842 nm), que permite separar agua de vegetación, y las bandas del infrarrojo de onda corta (<code>B11</code> y <code>B12</code>, 1610–2190 nm), útiles para distinguir suelos minerales y arcillas en el lecho o la ribera.
+      </p>
+      <p>
+        A partir de estas siete bandas construimos un conjunto acotado de indicadores ópticos. El primero es el Índice Normalizado de Turbidez Diferencial (NDTI), propuesto por Lacaux et al. (2007), que cuantifica el desplazamiento relativo desde el verde hacia el rojo:
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="\mathrm{NDTI} = \frac{\rho_{\mathrm{B04}} - \rho_{\mathrm{B03}}}{\rho_{\mathrm{B04}} + \rho_{\mathrm{B03}}}"></div>
+        <span class="eq-num">(2)</span>
+      </div>
+
+      <p>
+        Para ofrecer una referencia intuitiva en unidades de masa, estimamos además los sólidos suspendidos totales (TSM) mediante el modelo semi-analítico de Nechad, Ruddick &amp; Park (2010) a 665 nm:
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="\mathrm{TSM}\;[\mathrm{mg\,L^{-1}}] = \frac{A_\rho \cdot \rho_w(665)}{1 - \dfrac{\rho_w(665)}{C_\rho}}, \qquad A_\rho = 355.85,\; C_\rho = 0.1728"></div>
+        <span class="eq-num">(3)</span>
+      </div>
+
+      <p>
+        Dado que los productos L2A terrestres (Sen2Cor) no corrigen el brillo especular de la superficie del agua y que en ríos angostos un píxel de 10 m puede mezclar agua con rocas secas de la orilla, la ecuación (3) se declara siempre como un <em>proxy relativo sin calibración local</em>. Cuando la reflectancia roja se aproxima a la asíntota del modelo ($\rho_{\mathrm{B04}} \ge 0.145$), el sistema bloquea el cálculo y reporta <em>saturado por píxel mixto</em> en lugar de mostrar una concentración artificialmente inflada.
+      </p>
+      <p>
+        Complementariamente, traducimos las bandas visibles a la escala histórica de color Forel-Ule (FUI, 1 a 21, desde azul profundo cristalino hasta ocre muy turbio) calculando el ángulo de matiz cromático $\alpha$ en el espacio CIE (Novoa et al., 2013; van der Woerd &amp; Wernand, 2015):
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="\alpha = \operatorname{atan2}\!\left(y - \tfrac{1}{3},\; x - \tfrac{1}{3}\right) \pmod{360^\circ}"></div>
+        <span class="eq-num">(4)</span>
+      </div>
+
+      <p>
+        Por último, tres razones espectrales y un índice de borde rojo aportan contexto mineralógico y biológico: la razón rojo/azul ($I_{\mathrm{Fe}}$) como señal de tonalidades ocres u óxidos férricos, la razón SWIR ($I_{\mathrm{Clay}}$) para arcillas en cauce o ribera, la razón verde/azul ($\mathrm{CDOM}$) para materia orgánica disuelta y el índice NDCI (Mishra &amp; Mishra, 2012) para floraciones algales en cuerpos abiertos:
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="I_{\mathrm{Fe}} = \frac{\rho_{\mathrm{B04}}}{\rho_{\mathrm{B02}}}, \qquad I_{\mathrm{Clay}} = \frac{\rho_{\mathrm{B11}}}{\rho_{\mathrm{B12}}}, \qquad \mathrm{NDCI} = \frac{\rho_{\mathrm{B05}} - \rho_{\mathrm{B04}}}{\rho_{\mathrm{B05}} + \rho_{\mathrm{B04}}}"></div>
+        <span class="eq-num">(5)</span>
+      </div>
+
+      <h3>3.1 Simulación de vertidos, impacto agrícola y depuración mediante humedales</h3>
+      <p>
+        Para responder a la pregunta práctica de agricultores y comunidades sobre qué consecuencias tendría un vertido aguas abajo —y cuánto ayudaría restaurar infraestructura ecológica— el visor incluye un simulador de advección-dispersión unidimensional a lo largo del eje del Mapocho. El usuario selecciona el tipo de contaminante (entre seis perfiles, desde relave minero hasta salmueras), el punto de descarga, el caudal y la frecuencia. El modelo estima el tiempo de llegada a las bocatomas aguas abajo, contrasta la carga simulada contra los umbrales de la norma chilena de riego NCh 1333 y evalúa la pérdida relativa de rendimiento agrícola mediante la función de tolerancia salina de Maas &amp; Hoffman (1977) y FAO-29 (Ayers &amp; Westcot, 1985):
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="Y_{\mathrm{rel}} = 100 - b\,(\mathrm{CE} - a)"></div>
+        <span class="eq-num">(6)</span>
+      </div>
+
+      <p>
+        Los costos totales (pérdida de rendimiento, taponamiento de riego por sólidos, riesgo de inocuidad y lavado de suelo) se expresan siempre como un rango con incertidumbre de $\pm 35\,\%$ para evitar la ilusión de precisión exacta. Cuando el usuario activa un humedal construido de depuración sobre el cauce, la remoción fraccional de contaminantes se estima mediante cinética de primer orden $k\text{–}C^*$ (Kadlec &amp; Wallace, 2009):
+      </p>
+
+      <div class="eq-row">
+        <div class="math-block" data-tex="R_{\mathrm{NbS}} = R_{\max}\left(1 - e^{-k\,A}\right)"></div>
+        <span class="eq-num">(7)</span>
+      </div>
+
+      <p>
+        Esta formulación incorpora explícitamente los límites físicos de las soluciones basadas en la naturaleza: un humedal vegetado retiene con alta eficiencia sedimentos finos, nutrientes y metales particulados, pero casi no remueve sales disueltas en un escenario de salmueras.
+      </p>
+
+      <h2>4. Resultados en la cuenca del Río Mapocho (noviembre–diciembre 2026)</h2>
+      <p>
+        Entre el 8 de noviembre y el 18 de diciembre de 2026, el satélite Sentinel-2 completó diez pasadas sobre la órbita <code>R096</code> que cubre el corredor completo del Mapocho (nueve en la grilla sur <code>19HCC</code>). La Tabla 2 se sincroniza en tiempo real con el servicio de datos de la plataforma (<code>/api/water/rois</code>), de modo que los valores mostrados aquí coinciden exactamente con el visor interactivo. Para cada estación se reporta la fecha de la última pasada despejada, el valor de NDTI junto a su diferencia respecto a la línea base de noviembre ($\Delta\text{-NDTI}$ y número de pasadas base $n$), el TSM relativo y el índice $I_{\mathrm{Fe}}$. Con $n \le 4$ pasadas de referencia, no se atribuye significancia estadística clásica y las variaciones se interpretan como señales exploratorias.
+      </p>
+
+      <div class="table-wrap">
+        <div class="table-caption"><strong>Tabla 2.</strong> Resumen óptico sincronizado en vivo para las ocho estaciones del Río Mapocho (Sentinel-2 L2A, órbita <code>R096</code>).</div>
+        <table>
+          <thead>
+            <tr><th>Estación</th><th>km</th><th>Última válida</th><th>NDTI (Δ, n)</th><th>TSM rel.</th><th>I<sub>Fe</sub> (B04/B02)</th></tr>
           </thead>
           <tbody id="live-results-tbody">
             <tr><td colspan="6">Cargando resultados reales...</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <section id="sec-manual">
-      <h2>4. Manual Visual: Interpretación de la Plataforma</h2>
-
-      <figure class="acad-fig">
-        <img src="./data/docs/fig1_mapa_rm_corral_quemado.png" alt="Red Hidrográfica RM y Observatorio Flotante" />
-        <figcaption><strong>Figura 1 — Red Hidrográfica RM (51 cauces) y Observatorio Flotante:</strong> Los cauces de la Región Metropolitana (OSM) y los polígonos de reservorios se superponen a la base satelital junto a marcadores diferenciados por tipo de evidencia.</figcaption>
-      </figure>
-
-      <figure class="acad-fig">
-        <img src="./data/docs/fig2_lente_temporal_corregido.png" alt="Observatorio Flotante en Corral Quemado 2026-12-03" />
-        <figcaption><strong>Figura 2 — Lente Temporal Auditado (MAP-2 Corral Quemado, 2026-12-03):</strong> Con <em>Solo despejadas</em> activo, el chip real Sentinel-2 se contrasta con el cuerpo de agua proxy (FUI 15/21, TSM ~32 mg/L, I_Fe 1.77x, I_Clay 1.52x) y su firma espectral de 7 bandas; al desmarcar el filtro se auditan también las pasadas nubladas recientes hasta el 18 de diciembre.</figcaption>
-      </figure>
-
-      <figure class="acad-fig">
-        <img src="./data/docs/fig3_simulador_phreeqc_nbs.png" alt="Simulador de vertidos y humedal de depuración NbS" />
-        <figcaption><strong>Figura 3 — Simulador de Vertidos, Costos Agrícolas y Humedal NbS:</strong> Al activar el humedal construido de depuración sobre el cauce, se atenúa la pluma aguas abajo (-56.2% de carga), se recalcula el semáforo NCh 1333 y se estima el ahorro agrícola evitado (±35%).</figcaption>
-      </figure>
-    </section>
-
-    <section id="sec-discusion">
-      <h2>5. Discusión: Brecha Meteorológica y Orbital (04–22 Dic) y Límites Epistemológicos</h2>
       <p>
-        La auditoría conjunta de los catálogos públicos <strong>Element84</strong>, <strong>Copernicus Data Space</strong>, <strong>Microsoft Planetary Computer</strong> y <strong>USGS LandsatLook</strong> verificó por qué las últimas lecturas ópticas despejadas del Mapocho corresponden a inicios de diciembre (<code>2026-12-03</code> en cordillera <code>MAP-1..MAP-4</code> y <code>2026-12-08</code> solo en <code>MAP-1</code>): todas las pasadas que cubrieron la cuenca entre el <strong>4 y el 22 de diciembre de 2026</strong> presentaron nubosidad total sobre las estaciones — Sentinel-2 órbita <code>R096</code> el <code>12-08</code> (81%), <code>12-10</code> (99.6%), <code>12-13</code> (71.7% + 75–81% nieve en <code>MAP-1</code>) y <code>12-18</code> (98.7%), más Landsat-9 <code>233/083</code> el <code>12-04</code> (81.6%) y <code>12-20</code> (94.2%). En contraste, las escenas Sentinel-2 despejadas del <code>12-15</code> (<code>R053</code>) no cubren el Mapocho (<code>80.5% nodata</code> en el borde oeste de la grilla). El visor incorpora las pasadas nubladas hasta el <code>12-18</code> para inspección transparente; el siguiente sobrevuelo Sentinel-2 completo (<code>S2B R096</code>) ocurre el <code>2026-12-23 (~14:37 UTC)</code> y se incorpora con <code>npm run sync:s2</code>.
+        Para facilitar la lectura simultánea de la imagen satelital y los índices espectrales, al seleccionar cualquier estación en el visor se despliega el <em>Observatorio Flotante del Cuerpo de Agua</em> (Figura 2). En el caso de <code>MAP-2</code> (Confluencia Corral Quemado, km 16), la última pasada despejada del 3 de diciembre de 2026 registra un NDTI de <code>0.096</code> ($\Delta = +0.024$ respecto a noviembre), un color Forel-Ule <code>15/21</code>, un TSM relativo de <code>32 mg/L</code> y razones minerales elevadas ($I_{\mathrm{Fe}} = 1.77\times$, $I_{\mathrm{Clay}} = 1.52\times$). El panel traduce estas variables en una representación visual animada junto al chip real de Sentinel-2 y la curva de reflectancia de las siete bandas, e informa de inmediato que las pasadas posteriores del 8, 10, 13 y 18 de diciembre estuvieron cubiertas por nubes sobre ese tramo.
       </p>
-      <p>
-        <strong>Límite fundamental:</strong> Ningún satélite óptico mide metales disueltos incoloros (As, Pb, Hg, Cu disuelto), pH ni coliformes fecales, y en ríos de 6–15 m el píxel de 10 m incluye ribera. Por ello <em>Agua y Territorios</em> no sustituye análisis acreditados (INN/ETFA), sino que opera como sistema abierto de alerta óptica temprana articulado con DGA, SMA, reportes ciudadanos y sondas comunitarias abiertas.
-      </p>
-    </section>
 
-    <section id="sec-refs">
-      <h2>6. Referencias Bibliográficas</h2>
+      <figure class="acad-fig">
+        <img src="./data/docs/fig2_lente_temporal_corregido.png" alt="Observatorio Flotante en la estación MAP-2 Confluencia Corral Quemado" />
+        <figcaption>
+          <strong>Figura 2.</strong> Observatorio Flotante del Cuerpo de Agua sobre <code>MAP-2</code> (Confluencia Corral Quemado, 3 de diciembre de 2026). El panel contrasta el chip real Sentinel-2 (RGB/NDTI) con un corte visual reactivo del agua, la evolución temporal mensual, el aviso transparente de las pasadas nubladas recientes y la firma espectral de siete bandas.
+        </figcaption>
+      </figure>
+
+      <p>
+        A modo de ejercicio de planificación territorial, la Figura 3 muestra la simulación de un vertido de relave minero (120 L/s en el sector alto, sobre 120 ha agrícolas aguas abajo) al activar un humedal construido de 4 ha acompañado de 3 km de franja ribereña vegetada. La intervención atenúa la pluma aguas abajo con una remoción estimada de 56.2 % de la carga particulada, reduce el daño agrícola proyectado y despliega el contexto geoquímico referencial (tamponamiento alcalino del Mapocho y precipitación de oxihidróxidos ocres de hierro por sobre pH 4.5, consistente con la señal $I_{\mathrm{Fe}}$ observable desde el satélite).
+      </p>
+
+      <figure class="acad-fig">
+        <img src="./data/docs/fig3_simulador_phreeqc_nbs.png" alt="Simulador de vertidos y humedal de depuración NbS sobre el Río Mapocho" />
+        <figcaption>
+          <strong>Figura 3.</strong> Escenario exploratorio en el simulador de vertidos con regeneración activa. El mapa traza la atenuación de la pluma tras el humedal construido, mientras el panel izquierdo evalúa el semáforo NCh 1333, el comportamiento geoquímico referencial (PHREEQC) y los tiempos de llegada a las bocatomas aguas abajo.
+        </figcaption>
+      </figure>
+
+      <h2>5. Discusión: brecha meteorológica y límites epistemológicos</h2>
+      <p>
+        Una pregunta recurrente de los usuarios es por qué las estaciones del Mapocho muestran lecturas ópticas despejadas solo hasta inicios de diciembre (<code>2026-12-03</code> en <code>MAP-1</code> a <code>MAP-4</code> y <code>2026-12-08</code> únicamente en <code>MAP-1</code>). La auditoría conjunta de Element84, Copernicus Data Space, Microsoft Planetary Computer y USGS LandsatLook confirmó que no se trata de un retraso del software, sino de una barrera física real: todas las pasadas satelitales que cubrieron la cuenca entre el 4 y el 22 de diciembre estuvieron obstruidas por nubosidad densa o nieve. En particular, la órbita Sentinel-2 <code>R096</code> registró 81 % de nubes el 8 de diciembre, 99.6 % el 10 de diciembre, 71.7 % el 13 de diciembre (con 75–81 % de nieve sobre <code>MAP-1</code>) y 98.7 % el 18 de diciembre; por su parte, Landsat-9 (<code>233/083</code>) presentó 81.6 % de nubes el 4 de diciembre y 94.2 % el 20 de diciembre. Aunque existió una escena Sentinel-2 despejada el 15 de diciembre, esta pertenece a la órbita vecina <code>R053</code> y cae fuera de la cuenca (80.5 % sin datos en el borde oeste de la grilla). El siguiente sobrevuelo Sentinel-2 completo sobre el Mapocho (<code>S2B R096</code>) ocurre el 23 de diciembre (~14:37 UTC) y puede incorporarse automáticamente ejecutando <code>npm run sync:s2</code>.
+      </p>
+
+      <blockquote class="epistemic-note">
+        Ningún satélite óptico mide metales pesados disueltos incoloros (como arsénico, plomo, mercurio o cobre disuelto), acidez (pH) ni coliformes fecales. Una anomalía de turbidez o color constituye una alerta óptica temprana que orienta dónde muestrear, jamás un diagnóstico toxicológico definitivo.
+      </blockquote>
+
+      <p>
+        En ríos cordilleranos de 6 a 15 m de ancho, la resolución espacial de 10 m de Sentinel-2 impone además el problema inevitable del píxel mixto: cada medición integra la reflectancia de la lámina de agua con cantos rodados, arena o sombra de quebrada. Es precisamente durante estas ventanas nubladas y en tramos angostos donde la ciencia ciudadana —reportes georreferenciados con pH o conductividad en terreno, comentarios comunitarios y futuras sondas abiertas— deja de ser un complemento decorativo y se convierte en la única fuente capaz de mantener continuidad observacional.
+      </p>
+
+      <h2>6. Conclusiones</h2>
+      <p>
+        <em>Agua y Territorios</em> demuestra que es posible construir un observatorio fluvial abierto, ligero y auditable utilizando exclusivamente datos satelitales públicos y software sin dependencias propietarias. Al separar explícitamente la señal óptica de la confirmación química, documentar sus propios límites radiométricos y meteorológicos, y conectar el monitoreo con herramientas prácticas de simulación agrícola y participación ciudadana, la plataforma ofrece una base replicable para el seguimiento transparente de cuencas andinas.
+      </p>
+
+      <h2>Referencias</h2>
       <ol class="refs-list">
         <li>Ayers, R. S., &amp; Westcot, D. W. (1985). <em>Water quality for agriculture</em>. FAO Irrigation and Drainage Paper 29 Rev. 1, Rome.</li>
         <li>Kadlec, R. H., &amp; Wallace, S. D. (2009). <em>Treatment Wetlands</em> (2nd ed.). CRC Press, Boca Raton, FL.</li>
@@ -229,7 +244,21 @@
         <li>Novoa, S., Wernand, M. R., &amp; van der Woerd, H. J. (2013). The Forel-Ule scale revisited spectrally: Preparation protocol, transmission measurements and chromaticity. <em>Journal of the European Optical Society</em>, 8, 13057.</li>
         <li>van der Woerd, H. J., &amp; Wernand, M. R. (2015). True colour classification of natural waters with medium-spectral resolution satellites: SeaWiFS, MODIS, MERIS and OLCI. <em>Sensors</em>, 15(10), 25663–25680.</li>
       </ol>
-    </section>
+
+      <h2>Apéndice A. Glosario breve para lectores no especializados</h2>
+      <dl class="glossary-dl">
+        <dt>NDTI (Índice de Turbidez Óptica)</dt>
+        <dd>Compara la luz roja y verde reflejada por el río; valores más altos indican mayor presencia de sedimentos o desplazamiento del color hacia tonos ocres.</dd>
+        <dt>Escala Forel-Ule (FUI 1–21)</dt>
+        <dd>Escala histórica del color natural del agua: el valor 1 corresponde a azul profundo cristalino y el 21 a marrón ocre muy turbio.</dd>
+        <dt>Píxel mixto (10 m)</dt>
+        <dd>Cada píxel de Sentinel-2 cubre 10 × 10 m; en esteros angostos de montaña un mismo píxel mezcla agua con rocas de la ribera.</dd>
+        <dt>STAC / COG</dt>
+        <dd>Estándares abiertos que permiten leer solo el recorte exacto del río en segundos, sin descargar escenas completas de gran tamaño.</dd>
+        <dt>Norma NCh 1333</dt>
+        <dd>Norma chilena que establece requisitos de calidad física, química y biológica del agua destinada a riego agrícola.</dd>
+      </dl>
+    </article>
   </main>
 
   <footer class="acad-footer">
@@ -241,7 +270,7 @@
   <script src="./js/engines/static-api-shim.js"></script>
   <script>
     (async function () {
-      // Renderizar todas las ecuaciones LaTeX
+      // Renderizar ecuaciones en bloque
       document.querySelectorAll('.math-block[data-tex]').forEach((el) => {
         const expr = el.getAttribute('data-tex');
         if (window.katex) {
@@ -251,9 +280,19 @@
         }
       });
 
+      // Renderizar fórmulas inline delimitadas por $...$ dentro de párrafos
+      if (window.katex) {
+        document.querySelectorAll('article p').forEach((p) => {
+          if (!p.innerHTML.includes('$')) return;
+          p.innerHTML = p.innerHTML.replace(/\$([^$]+)\$/g, (_, tex) =>
+            window.katex.renderToString(tex, { displayMode: false, throwOnError: false })
+          );
+        });
+      }
+
       document.getElementById('btn-print-paper')?.addEventListener('click', () => window.print());
 
-      // Poblar tabla §3 dinámicamente desde /api/water/rois
+      // Poblar Tabla 2 dinámicamente desde /api/water/rois
       const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       try {
         const res = await fetch('/api/water/rois?basin=mapocho');

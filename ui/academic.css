@@ -83,39 +83,41 @@ body {
   font-weight: 600;
 }
 
-/* Hoja académica central */
+/* Hoja académica central (estilo revista científica limpia) */
 .paper-sheet {
-  max-width: 840px;
-  margin: 32px auto 64px;
+  max-width: 780px;
+  margin: 36px auto 72px;
   background: var(--bg-sheet);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 44px 52px 56px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: 4px;
+  padding: 56px 64px 64px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
 .paper-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .paper-title {
   font-family: var(--font-serif);
-  font-size: clamp(26px, 3.4vw, 34px);
-  line-height: 1.2;
+  font-size: clamp(26px, 3.5vw, 34px);
+  line-height: 1.22;
   color: var(--ink);
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
 }
 
 .paper-authors {
   font-size: 13.5px;
   color: var(--muted);
-  padding-bottom: 18px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
@@ -148,162 +150,217 @@ body {
   border-color: var(--accent);
 }
 
-.toc-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 18px 0 24px;
-  padding: 12px 14px;
-  background: var(--bg-page);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 12.5px;
-}
-
-.toc-bar a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.toc-bar a:hover { text-decoration: underline; }
-
 .abstract-box {
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
-  padding: 14px 18px;
-  margin: 20px 0 28px;
+  padding: 13px 16px;
+  margin: 18px 0 24px;
   font-family: var(--font-serif);
-  font-size: 15px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.abstract-section {
+  margin: 26px 0 32px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.abstract-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.abstract-section p {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.keywords-line {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.keywords-line strong {
   color: var(--ink-soft);
 }
 
 .paper-sheet h2 {
   font-family: var(--font-serif);
   font-size: 21px;
+  font-weight: 700;
   color: var(--ink);
-  margin: 34px 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
+  margin: 40px 0 14px;
+  letter-spacing: -0.01em;
 }
 
 .paper-sheet h3 {
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--accent);
-  margin: 22px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 26px 0 10px;
 }
 
 .paper-sheet p {
   font-family: var(--font-serif);
-  font-size: 15.5px;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: #1e293b;
+  margin-bottom: 16px;
+  text-align: justify;
+  hyphens: auto;
 }
 
-.profile-grid, .glossary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 14px 0 20px;
-}
-
-.profile-card, .glossary-item {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 12px 14px;
-  background: var(--bg-page);
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.profile-card strong, .glossary-item strong {
-  display: block;
-  color: var(--ink);
-  margin-bottom: 4px;
-  font-size: 13.5px;
-}
-
+/* Tablas estilo académico (booktabs: sin bordes verticales ni cajas) */
 .table-wrap {
   overflow-x: auto;
-  margin: 14px 0 20px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  margin: 24px 0 28px;
+}
+
+.table-caption {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.table-caption strong {
+  color: var(--ink);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
+  font-family: var(--font-sans);
   font-size: 12.5px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
 }
 
 th, td {
   padding: 8px 10px;
   text-align: left;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #e8edf3;
 }
 
 th {
-  background: #f1f5f9;
+  background: transparent;
   color: var(--ink);
   font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-.eq-card {
-  border: 1px solid var(--line);
-  background: #fbfdff;
-  border-radius: 6px;
-  padding: 12px 16px;
-  margin: 12px 0;
-  font-size: 13.5px;
+/* Ecuaciones numeradas integradas al flujo (sin cajas) */
+.eq-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 20px;
+  padding: 4px 0;
 }
 
-.eq-card .math-block {
+.eq-row .math-block {
   overflow-x: auto;
-  padding: 6px 0;
+  text-align: center;
   color: var(--ink);
 }
 
-.eq-note {
-  font-size: 12.5px;
+.eq-num {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
   color: var(--muted);
-  display: block;
-  margin-top: 4px;
+  white-space: nowrap;
 }
 
+/* Figuras académicas limpias (sin recuadro gris) */
 figure.acad-fig {
-  margin: 22px 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 10px;
-  background: var(--bg-page);
+  margin: 28px 0 32px;
   page-break-inside: avoid;
 }
 
 figure.acad-fig img {
   width: 100%;
   display: block;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1px solid var(--line);
 }
 
 figure.acad-fig figcaption {
+  font-family: var(--font-sans);
   font-size: 12.5px;
   color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.5;
+  margin-top: 10px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+figure.acad-fig figcaption strong {
+  color: var(--ink);
+}
+
+/* Nota epistemológica discreta en línea */
+.epistemic-note {
+  border-left: 2.5px solid var(--accent);
+  padding: 2px 0 2px 16px;
+  margin: 22px 0 24px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* Apéndice Glosario en lista de definición clásica */
+.glossary-dl {
+  margin: 14px 0 20px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.glossary-dl dt {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.glossary-dl dd {
+  margin-left: 0;
+  margin-top: 2px;
 }
 
 .refs-list {
   padding-left: 22px;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--ink-soft);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
+  line-height: 1.6;
 }
 
 /* Hemeroteca Prensa Académica */
