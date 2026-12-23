@@ -415,7 +415,7 @@ async function handleApi(req, res, parsedUrl) {
 // Solo se sirven estos archivos públicos; datos JSON/GeoJSON van por /api/*
 const STATIC_ALLOW = [
   /^\/index\.html$/,
-  /^\/landing\.html$/,
+  /^\/app\.html$/,
   /^\/ui\/[\w.-]+\.(css|svg|png)$/,
   /^\/js\/(engines|ui)\/[\w.-]+\.js$/,
   /^\/data\/chips\/(ts\/)?[\w.-]+\.png$/,
@@ -430,8 +430,13 @@ function serveStatic(req, res, parsedUrl) {
     res.writeHead(400);
     return res.end('Bad request');
   }
-  if (reqPath === '/') reqPath = '/index.html';
-  if (reqPath === '/landing' || reqPath === '/docs') reqPath = '/landing.html';
+  if (reqPath === '/') {
+    reqPath = parsedUrl.searchParams.has('view') ? '/app.html' : '/index.html';
+  } else if (reqPath === '/app') {
+    reqPath = '/app.html';
+  } else if (reqPath === '/landing' || reqPath === '/docs') {
+    reqPath = '/index.html';
+  }
   if (reqPath.includes('..') || reqPath.includes('\0') || !STATIC_ALLOW.some((re) => re.test(reqPath))) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Not found');

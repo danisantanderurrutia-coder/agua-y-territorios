@@ -3,172 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agua y Territorios — Monitoreo Satelital y Ciudadano</title>
-  <link rel="icon" type="image/png" href="/ui/logo-agua.png?v=2" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="/ui/styles.css" />
+  <title>Agua y Territorios</title>
+  <link rel="icon" type="image/png" href="./ui/logo-agua.png?v=2" />
+  <style>
+    :root {
+      --paper: #f6f5f1;
+      --ink: #111820;
+      --muted: #5b6570;
+      --line: rgba(17, 24, 32, 0.13);
+      --accent: #164e63;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Barra superior ultra-sobria */
+    header {
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .brand span {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Hero editorial con mucho aire */
+    .hero {
+      padding: 72px 0 52px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.6vw, 50px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-side p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 140ms ease;
+    }
+
+    .btn-enter:hover {
+      background: var(--accent);
+    }
+
+    .link-quiet {
+      font-size: 13.5px;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(17, 24, 32, 0.35);
+      padding-bottom: 2px;
+      transition: border-color 140ms ease;
+    }
+
+    .link-quiet:hover {
+      border-color: var(--ink);
+    }
+
+    /* Pieza visual única: captura real sin adornos */
+    .stage {
+      margin-bottom: 56px;
+    }
+
+    .stage-frame {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f1720;
+    }
+
+    .stage-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    .stage-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Índice editorial minimalista (cero tarjetas repetitivas) */
+    .index-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 64px;
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 260px 1fr auto;
+      gap: 20px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: padding-left 140ms ease;
+    }
+
+    .index-row:hover {
+      padding-left: 6px;
+    }
+
+    .index-row:hover .index-arrow {
+      color: var(--accent);
+    }
+
+    .index-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .index-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .index-arrow {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Colofón sobrio */
+    footer {
+      padding: 24px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(17, 24, 32, 0.25);
+    }
+
+    .note-epist {
+      max-width: 560px;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 0 36px;
+        gap: 22px;
+      }
+      .index-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+      }
+      .index-desc {
+        grid-column: 1 / -1;
+      }
+      nav {
+        gap: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div id="map" aria-label="Mapa de monitoreo de cuerpos de agua"></div>
-
-  <!-- Observatorio Flotante del Cuerpo de Agua (Derecha del Mapa) -->
-  <aside id="water-body-lens" class="water-lens hidden" aria-label="Evolución temporal del cuerpo de agua"></aside>
-
-  <!-- Lector a Pantalla Completa (Prensa y Ciencia fuera del modo satelital) -->
-  <main id="fullpage-reader" class="fullpage-reader hidden" aria-label="Lector editorial completo"></main>
-
-  <!-- Menú Lateral Izquierdo Fijo (Siempre Abierto) -->
-  <aside id="unified-left-panel" class="sidebar-dock" aria-label="Menú principal Agua y Territorios">
-    <!-- 1. Cabecera con Logo 3 arriba + Selector de Cuenca -->
-    <header id="slot-top-dock" class="panel-section">
-      <div class="brand">
-        <img src="/ui/logo-agua.png?v=2" alt="Logo Agua y Territorios" class="brand-logo" />
-        <div class="brand-text">
-          <h1>Agua y Territorios</h1>
-          <select id="basin-selector" class="basin-select" aria-label="Seleccionar cuenca o cuerpo de agua">
-            <option value="mapocho">Río Mapocho — Zona Los Bronces</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Navegación clara en 4 pestañas -->
-      <nav class="nav-tabs" role="tablist" aria-label="Secciones principales">
-        <button id="tab-mapa" class="nav-tab active" role="tab" aria-selected="true">🛰️ Mapa</button>
-        <button id="btn-open-simulator" class="nav-tab" role="tab" aria-selected="false">🧪 Simulador</button>
-        <button id="btn-open-news" class="nav-tab" role="tab" aria-selected="false">📰 Prensa</button>
-        <button id="btn-open-science" class="nav-tab" role="tab" aria-selected="false">📄 Ciencia</button>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./ui/logo-agua.png?v=2" alt="Agua y Territorios" />
+        <span>Agua y Territorios</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="./app.html">Visor</a>
+        <a href="./app.html?view=ciencia">Documentación</a>
+        <a href="./app.html?view=prensa">Prensa</a>
       </nav>
     </header>
 
-    <!-- 2. Controles del Mapa (visibles en pestaña Mapa) -->
-    <div id="map-controls-section" class="panel-section sub-section">
-      <div class="section-row">
-        <span class="section-label">Capa óptica</span>
-        <button id="btn-stac-refresh" class="btn-link" title="Sincronizar pasadas Sentinel-2 STAC">↻ Sincronizar STAC</button>
-      </div>
-      <div class="mode-switch" role="group" aria-label="Capa óptica">
-        <button class="btn-mode active" data-mode="rgb">RGB Natural</button>
-        <button class="btn-mode" data-mode="ndti">Turbidez (NDTI)</button>
-        <button class="btn-mode" data-mode="fui">Forel-Ule</button>
-      </div>
-
-      <!-- Leyenda inline (solo en modo NDTI/FUI) -->
-      <div id="legend-box" class="inline-legend hidden">
-        <div class="legend-title" id="legend-title">NDTI — Índice de Turbidez Óptica</div>
-        <div class="legend-bar" id="legend-bar"></div>
-        <div class="legend-ticks">
-          <span>-0.15 (Claro)</span>
-          <span>0.00</span>
-          <span>+0.25 (Alta turbidez)</span>
-        </div>
-      </div>
-
-      <!-- Timeline Sentinel-2 compacto dentro de Mapa -->
-      <div id="slot-bottom-bar" class="timeline-inline">
-        <div class="timeline-meta">
-          <span class="timeline-label">Sentinel-2 L2A</span>
-          <span id="timeline-date" class="tabular-nums">Cargando...</span>
-        </div>
-        <input id="timeline-slider" type="range" min="0" max="0" value="0" aria-label="Seleccionar pasada satelital" />
-        <div class="timeline-status">
-          <span id="timeline-cloud" class="tabular-nums">Nubosidad: —</span>
-        </div>
-        <div id="timeline-epistemology" class="epistemology-pill">Anomalía óptica ≠ contaminación química confirmada</div>
-      </div>
-    </div>
-
-    <!-- 3. Área central desplazable: Ficha / Simulador / Prensa -->
-    <section id="panel-content-area" class="panel-scroll">
-      <div id="inspector-empty" class="empty-hint">
-        Haz clic en cualquier punto del mapa (estación satelital, DGA o reporte ciudadano) para ver su ficha técnica.
-      </div>
-
-      <div id="slot-right-sidebar" class="inspector-inline hidden" aria-label="Ficha de inspección">
-        <div class="sidebar-header">
-          <div>
-            <span id="detail-badge" class="badge">🛰️ Observación Satelital</span>
-            <h2 id="detail-title">Selecciona un punto</h2>
+    <main>
+      <section class="hero">
+        <h1>Observatorio abierto de ríos y cuencas de Chile.</h1>
+        <div class="hero-side">
+          <p>
+            Teledetección Sentinel-2, hidrografía pública, ciencia ciudadana y simulación de regeneración en una plataforma gratuita y verificable.
+          </p>
+          <div class="actions">
+            <a class="btn-enter" href="./app.html">Entrar al visor →</a>
+            <a class="link-quiet" href="./app.html?view=ciencia">Leer documentación</a>
           </div>
-          <button id="btn-close-sidebar" class="btn-icon" aria-label="Cerrar ficha">✕</button>
         </div>
-        <div id="detail-body" class="sidebar-body"></div>
-        <div class="sidebar-footer">
-          <button id="btn-print-card" class="btn-secondary" style="flex:1;">Imprimir / PDF</button>
-          <button id="btn-export-card" class="btn-secondary" style="flex:1;">Descargar JSON</button>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. Pie fijo: Botón Reporte Ciudadano + Créditos -->
-    <footer class="panel-credits-footer">
-      <button id="btn-open-report" class="btn-primary full-width">+ Reportar en Terreno</button>
-      <div class="credits-line">
-        Creado por <strong>Daniel Santander</strong> · <a href="/landing" class="credits-link">Portada / Docs</a>
+      <figure class="stage">
+        <a class="stage-frame" href="./app.html" aria-label="Abrir visor satelital del Río Mapocho">
+          <img src="./data/docs/fig2_lente_temporal_corregido.png" alt="Observatorio temporal del Río Mapocho en Corral Quemado" />
+        </a>
+        <figcaption class="stage-caption">
+          <span>Río Mapocho · Corral Quemado (km 16) · Sentinel-2 L2A</span>
+          <span>2026-12-03 · NDTI 0.096 · FUI 15/21</span>
+        </figcaption>
+      </figure>
+
+      <section class="index-list" aria-label="Accesos directos">
+        <a class="index-row" href="./app.html">
+          <span class="index-title">Visor satelital y cauces RM</span>
+          <span class="index-desc">51 cauces de la Región Metropolitana, 8 estaciones del Mapocho, reservorios y evolución óptica del último mes.</span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-row" href="./app.html?view=simulador">
+          <span class="index-title">Simulador de vertidos y NbS</span>
+          <span class="index-desc">Dispersión fluvial 1D, aptitud de riego NCh 1333, geoquímica referencial PHREEQC y humedales de depuración.</span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-row" href="./app.html?view=ciencia">
+          <span class="index-title">Paper IMRaD y manual</span>
+          <span class="index-desc">Guía en lenguaje simple, matriz de bandas, fórmulas en LaTeX, origen de datos y límites científicos.</span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-row" href="./app.html?view=prensa">
+          <span class="index-title">Hemeroteca caso Los Bronces</span>
+          <span class="index-desc">13 artículos de prensa nacional e internacional atribuidos por medio y verificados automáticamente.</span>
+          <span class="index-arrow">→</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p class="note-epist">
+        Los sensores ópticos detectan turbidez y color superficial; no miden metales disueltos ni reemplazan análisis químicos acreditados.
+      </p>
+      <div>
+        Daniel Santander · <a href="https://github.com/danisantanderurrutia-coder/agua-y-territorios" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>
-  </aside>
-
-  <!-- Modal: Reporte Ciudadano (30 segundos) -->
-  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
-    <div class="modal-card slot-panel">
-      <div class="sidebar-header">
-        <h2 id="report-modal-title">Nuevo Reporte en Terreno</h2>
-        <button id="btn-close-modal" class="btn-icon" aria-label="Cerrar modal">✕</button>
-      </div>
-      <form id="report-form" class="report-form">
-        <p class="form-hint">Haz clic en el mapa o ingresa coordenadas para ubicar tu observación.</p>
-        <div class="form-row">
-          <label>Latitud
-            <input type="number" step="any" name="lat" id="rep-lat" required value="-33.371" />
-          </label>
-          <label>Longitud
-            <input type="number" step="any" name="lon" id="rep-lon" required value="-70.472" />
-          </label>
-        </div>
-        <label>Color visual del agua
-          <select name="visual_color" id="rep-color">
-            <option value="claro_transparente">Claro / Transparente</option>
-            <option value="gris_glaciar">Gris glaciar (normal en deshielo)</option>
-            <option value="turbio_ocre" selected>Turbio ocre / arcilloso</option>
-            <option value="lechoso_metalico">Gris lechoso / metálico inusual</option>
-            <option value="verde_algal">Verdoso / floración algal</option>
-          </select>
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" name="odor_or_foam" id="rep-odor" />
-          <span>Presencia de olor químico o espuma inusual</span>
-        </label>
-        <div class="form-row">
-          <label>pH (opcional)
-            <input type="number" step="0.1" min="0" max="14" name="ph_opt" placeholder="Ej: 7.4" />
-          </label>
-          <label>Conductividad µS/cm (opcional)
-            <input type="number" step="1" min="0" name="ec_us_cm_opt" placeholder="Ej: 450" />
-          </label>
-        </div>
-        <label>Observación breve
-          <textarea name="notes" rows="2" placeholder="Describe qué observaste y el punto de referencia..."></textarea>
-        </label>
-        <div class="form-actions">
-          <button type="button" id="btn-use-gps" class="btn-secondary">Usar mi GPS</button>
-          <button type="submit" class="btn-primary">Publicar Observación</button>
-        </div>
-      </form>
-    </div>
   </div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="/js/engines/water-map-engine.js"></script>
-  <script src="/js/engines/river-particles-layer.js"></script>
-  <script src="/js/engines/water-body-lens.js"></script>
-  <script src="/js/ui/science-paper.js"></script>
-  <script src="/js/engines/titiler-layer.js"></script>
-  <script src="/js/engines/nch1333-engine.js"></script>
-  <script src="/js/engines/agri-cost-engine.js"></script>
-  <script src="/js/engines/nbs-regeneration-engine.js"></script>
-  <script src="/js/engines/spill-dispersion-engine.js"></script>
-  <script src="/js/ui/citizen-report.js"></script>
 </body>
 </html>

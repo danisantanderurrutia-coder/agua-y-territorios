@@ -95,7 +95,7 @@ test.before(async () => {
 test.after(() => child && child.kill());
 
 test('servidor: solo sirve archivos públicos', async () => {
-  for (const p of ['/', '/landing', '/docs', '/ui/styles.css', '/js/engines/water-map-engine.js', '/js/engines/water-body-lens.js', '/js/ui/science-paper.js']) assert.equal(await req('GET', p), 200, p);
+  for (const p of ['/', '/app', '/landing', '/docs', '/ui/styles.css', '/js/engines/water-map-engine.js', '/js/engines/water-body-lens.js', '/js/ui/science-paper.js']) assert.equal(await req('GET', p), 200, p);
   for (const p of ['/api/water/rm-rivers', '/api/water/timeseries', '/api/water/reservoirs', '/api/sma/points', '/api/water/geochem', '/api/telemetry']) assert.equal(await req('GET', p), 200, p);
   for (const p of ['/server.cjs', '/package.json', '/README.md', '/scripts/sync_dga.py', '/data/citizen_reports.json', '/js/..%2f..%2fserver.cjs']) {
     assert.equal(await req('GET', p), 404, p);

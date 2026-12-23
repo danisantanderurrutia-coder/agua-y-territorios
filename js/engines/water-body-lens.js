@@ -21,7 +21,11 @@
       ? window.AguaUtil.esc(v)
       : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const safeChip = (u) => (/^\/data\/chips\/(ts\/)?[\w.-]+\.png$/.test(String(u || '')) ? esc(u) : '');
+  const safeChip = (u) => {
+    const s = String(u || '');
+    if (!/^\/data\/chips\/(ts\/)?[\w.-]+\.png$/.test(s)) return '';
+    return esc(window.aguaAssetUrl ? window.aguaAssetUrl(s) : s);
+  };
 
   async function ensureTimeseries() {
     if (tsData) return tsData;

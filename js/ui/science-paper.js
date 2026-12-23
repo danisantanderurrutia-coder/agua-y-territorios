@@ -190,17 +190,17 @@
       <h3 class="paper-h3">4. Manual Visual: Cómo leer cada pantalla de la App</h3>
 
       <figure class="paper-figure">
-        <img src="/data/docs/fig1_mapa_rm_corral_quemado.png" alt="Vista general Mapa RM y Observatorio Flotante en Corral Quemado" />
+        <img src="./data/docs/fig1_mapa_rm_corral_quemado.png" alt="Vista general Mapa RM y Observatorio Flotante en Corral Quemado" />
         <figcaption><strong>Figura 1 — Red Hidrográfica RM (51 cauces) y Observatorio Flotante:</strong> Menú izquierdo fijo con selector multi-cuenca y 4 pestañas. En el mapa, partículas animadas siguen el cauce junto a reservorios y marcadores por tipo de evidencia.</figcaption>
       </figure>
 
       <figure class="paper-figure">
-        <img src="/data/docs/fig2_lente_temporal_corregido.png" alt="Lente temporal corregido en MAP-2 Corral Quemado 2026-12-03" />
+        <img src="./data/docs/fig2_lente_temporal_corregido.png" alt="Lente temporal corregido en MAP-2 Corral Quemado 2026-12-03" />
         <figcaption><strong>Figura 2 — Lente Temporal Auditado (MAP-2 Corral Quemado, 2026-12-03):</strong> Con <em>"Solo despejadas (4/7)"</em> activo, el chip Sentinel-2 real (RGB/NDTI) se contrasta con el cuerpo de agua proxy (<code>FUI 15/21</code>, <code>TSM ~32 mg/L</code>, <code>B04/B02 = 1.77x</code>, <code>B11/B12 = 1.52x</code>) y su firma espectral de 7 bandas.</figcaption>
       </figure>
 
       <figure class="paper-figure">
-        <img src="/data/docs/fig3_simulador_phreeqc_nbs.png" alt="Simulador de vertidos con NCh 1333, geoquímica PHREEQC y Humedal NbS" />
+        <img src="./data/docs/fig3_simulador_phreeqc_nbs.png" alt="Simulador de vertidos con NCh 1333, geoquímica PHREEQC y Humedal NbS" />
         <figcaption><strong>Figura 3 — Simulador de Vertidos, Costos Agrícolas y Humedal NbS:</strong> Al activar el biofiltro verde en el cauce, la pluma aguas abajo se atenúa (-56.2% de carga estimada), actualiza el semáforo NCh 1333 y muestra el rango de ahorro agrícola evitado (±35%).</figcaption>
       </figure>
 

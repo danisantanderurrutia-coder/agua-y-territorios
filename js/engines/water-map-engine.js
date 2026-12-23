@@ -47,7 +47,11 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   const safeHttpsUrl = (u) => (/^https:\/\//i.test(String(u || '')) ? esc(u) : '#');
-  const safeChipPath = (u) => (/^\/data\/chips\/(ts\/)?[\w.-]+\.png$/.test(String(u || '')) ? esc(u) : '');
+  const safeChipPath = (u) => {
+    const s = String(u || '');
+    if (!/^\/data\/chips\/(ts\/)?[\w.-]+\.png$/.test(s)) return '';
+    return esc(window.aguaAssetUrl ? window.aguaAssetUrl(s) : s);
+  };
   window.AguaUtil = { esc, safeHttpsUrl };
 
   function colorForNdti(ndti) {
